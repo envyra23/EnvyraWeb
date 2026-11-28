@@ -804,6 +804,15 @@ html[data-anim=off] .a1body,html[data-anim=off] .eyebrow,html[data-anim=off] .we
  .vgrid{max-height:none;overflow:visible}
 }
 
+
+/* ── Teclado abierto en el celular: la caja de mensaje queda pegada arriba del teclado ── */
+body.kb .foot,body.kb .caps{display:none}
+.win{overflow:hidden;overflow:clip}
+body.kb .composer-wrap,body.kb.chatting .composer-wrap{padding-top:6px;padding-bottom:10px}
+body.kb .stage::before{flex:1}body.kb .stage::after{flex:0 0 0}
+body.kb:not(.chatting) .welcome{display:none}
+body.kb .a1body,body.kb.chatting .a1body{height:clamp(52px,9dvh,72px);min-height:0}
+body.kb .a1body.a1x{--s:1.2}
 /* ── Celulares: sin zoom al escribir, botones cómodos, recorrido que entra en pantalla ── */
 @media (pointer:coarse){
  input,textarea,select{font-size:16px!important}
@@ -3275,11 +3284,19 @@ const mk=(a,k,f,y)=>{let d='';for(let x=0;x<=W;x+=16)d+=(x?'L':'M')+x+' '+(y+a*M
  // el teclado en móvil: ajustar la altura al viewport visible
  const vv=window.visualViewport;
  if(vv){
+  let kbBase=Math.max(innerHeight,vv.height);
+  const typing=()=>/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
   const fit=()=>{
    if(vv.scale>1.01){document.documentElement.style.removeProperty('--vvh');return;}
    document.documentElement.style.setProperty('--vvh',Math.round(vv.height)+'px');
    if(vv.offsetTop>0)scrollTo(0,0);
+   // teclado abierto: el viewport visible es bastante más bajo que el normal (y se está escribiendo)
+   if(!typing())kbBase=Math.max(innerHeight,vv.height);
+   else if(vv.height>kbBase)kbBase=vv.height;
+   document.body.classList.toggle('kb',typing()&&matchMedia('(pointer:coarse)').matches&&kbBase-vv.height>140);
   };
+  addEventListener('focusout',()=>setTimeout(fit,60));addEventListener('focusin',()=>setTimeout(fit,60));
+  addEventListener('orientationchange',()=>setTimeout(()=>{kbBase=Math.max(innerHeight,vv.height);fit();},450));
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit();
  }
 })();
