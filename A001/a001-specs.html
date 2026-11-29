@@ -194,35 +194,96 @@ html.introing .intro{display:grid}
 /* ===== Gradiente de horizonte de A001 (sin sombras, sin brillos) ===== */
 .hero::before{display:block;opacity:.8}
 .pl{background:rgba(8,8,8,.6)}
-</style></head></head><body>
+</style><style>
+.lgx{display:grid;grid-template-columns:1.1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden}
+.lgx>*{background:#000}.lgx-orb{position:relative;display:grid;place-items:center;min-height:380px;overflow:hidden}
+.lgx-glow{position:absolute;inset:8% 14%;border-radius:50%;background:radial-gradient(circle,hsl(var(--h,0) 85% 62%/.34),transparent 68%);filter:blur(30px);transition:background .9s var(--ease);animation:lgb 5s ease-in-out infinite}
+.lgx-orb svg{position:relative;width:min(100%,430px);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);animation:lgf 6s ease-in-out infinite}
+.lgx-orb.think svg{animation:lgt .7s ease-in-out infinite}
+.g{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.7);transition:opacity .7s var(--ease),transform .9s var(--spring)}.g.on{opacity:1;transform:none}
+.lgx-tag{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;justify-content:space-between;gap:.6rem;font:500 .68rem/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+@keyframes lgf{50%{transform:translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}@keyframes lgt{50%{transform:scale(.94)}}@keyframes lgb{50%{opacity:.6}}
+.lgx-chat{display:flex;flex-direction:column;padding:1.4rem;gap:1rem}.lgx-msgs{flex:1;min-height:210px;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem}
+.lgx-msgs p{margin:0;padding:.7rem 1rem;border-radius:16px;max-width:88%;animation:lgm .6s var(--ease) backwards}.lgx-msgs .a{background:rgba(255,255,255,.07)}.lgx-msgs .u{align-self:flex-end;background:#fff;color:#000}
+@keyframes lgm{from{opacity:0;transform:translateY(10px) scale(.97);filter:blur(6px)}}
+.lgx-chips,.act-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.lgx-chips button,.act-tabs button{border:1px solid var(--ln);border-radius:99px;padding:.5rem .95rem;font-size:.8rem;color:var(--fg);background:transparent;transition:all .4s var(--ease)}
+.lgx-chips button:hover,.act-tabs button:hover{border-color:#fff}.act-tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
+.act{border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden}.act-tabs{padding:1rem;border-bottom:1px solid var(--ln)}
+.act-stage{min-height:300px;display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center;padding:2rem}.act-stage>*{animation:lgm .7s var(--ease) backwards}
+.act-stage h3{font-weight:500;font-size:1.4rem;letter-spacing:-.02em;margin:.4rem 0}.act-stage p{color:var(--mut);margin:0}
+.demo{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start;min-height:190px;justify-content:center}.demo input{width:100%;background:#0b0b0b;border:1px solid var(--ln);border-radius:12px;color:#fff;padding:.7rem .9rem;font:inherit;font-size:16px}
+.bub{padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.07);font-size:.92rem;max-width:100%}.chipl{display:flex;flex-wrap:wrap;gap:.4rem}.chipl span{border:1px solid var(--ln);border-radius:99px;padding:.25rem .7rem;font-size:.75rem;animation:lgm .5s var(--ease) backwards}
+.vos{display:flex;gap:1rem}.vo{position:relative;width:56px;height:56px;border-radius:50%;border:0;background:var(--g);transition:transform .5s var(--spring)}.vo:hover{transform:scale(1.1)}.vo.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:lgr 1.6s ease-out infinite}
+@keyframes lgr{to{transform:scale(1.5);opacity:0}}.wv{display:flex;gap:4px;align-items:center;height:34px}.wv i{width:4px;height:8px;border-radius:3px;background:#fff;animation:lgw 1s ease-in-out infinite;animation-delay:calc(var(--n)*.07s)}@keyframes lgw{50%{height:30px}}
+.tg{display:flex;align-items:center;gap:.7rem;font-size:.88rem;cursor:pointer}.tg b{position:relative;width:42px;height:24px;border-radius:99px;background:#222;transition:background .4s}.tg b::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .5s var(--spring)}.tg.on b{background:#fff}.tg.on b::after{background:#000;transform:translateX(18px)}
+.emo span{display:inline-block;animation:lgj 1.2s ease-in-out infinite;animation-delay:calc(var(--n)*.06s)}@keyframes lgj{50%{transform:translateY(-5px);color:#ffd9a0}}
+.tp{display:flex;align-items:center;justify-content:space-between;width:100%;position:relative}.tp .d{display:grid;place-items:center;width:64px;height:92px;border:1.5px solid #666;border-radius:14px;font-size:1.5rem}.tp .ball{position:absolute;left:78px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;transition:transform 1s var(--ease),opacity .4s}.tp.go .ball{transform:translateX(calc(100cqw - 190px));opacity:0}
+.tpw{container-type:inline-size;width:100%}.mic{width:72px;height:72px;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.6rem;position:relative}.mic.on::before,.mic.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #fff;animation:lgr 2s ease-out infinite}.mic.on::after{animation-delay:1s}
+.thk{font:.8rem ui-monospace,Menlo,monospace;color:var(--mut)}.thk div{animation:lgm .5s var(--ease) backwards}
+.lgx>*,.act-stage>*{min-width:0}.lgx-chips button{max-width:100%;white-space:normal;text-align:left}
+@media(max-width:820px){.lgx,.act-stage{grid-template-columns:minmax(0,1fr)}.lgx-orb{min-height:300px}.act-stage{padding:1.4rem}}
+@media(prefers-reduced-motion:reduce){.lgx *,.act *{animation:none!important}}
+</style>
+<style>
+.a1body{--oh:clamp(165px,min(calc(var(--vvh,100dvh)*.37),72vw),400px);position:relative;z-index:-1;flex:0 1 auto;height:var(--oh);min-height:112px;pointer-events:none;transition:height 1s var(--inertia)}
+.a1body canvas{position:absolute;left:50%;top:0;width:var(--h,96px);height:var(--h,96px);margin:0 0 0 calc(var(--h,96px)/-2);transform-origin:50% 0;transform:scale(var(--s,1));transition:transform 1.1s var(--spring)}
+.a1body.nogl canvas{display:none}
+.a1body.nogl::before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;max-width:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),rgba(255,255,255,.14) 36%,rgba(255,255,255,.05) 64%,rgba(255,255,255,.4))}
+.pmenu:not(.show){max-height:0;padding:0;border-width:0;overflow:hidden;transition:opacity .2s,transform .35s var(--spring),visibility 0s .2s,max-height 0s .35s}
+
+/* ── viaje entre dispositivos ── */
+.a1fly{position:absolute;inset:0}
+.a1grab{position:absolute;left:50%;top:0;width:var(--h,96px);height:var(--h,96px);margin-left:calc(var(--h,96px)/-2);transform-origin:50% 0;transform:scale(var(--s,1));transition:transform 1.1s var(--spring);clip-path:circle(31%);pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.a1grab:active{cursor:grabbing}
+.a1body.away .a1fly{visibility:hidden}
+.a1ghost{position:absolute;left:50%;top:50%;width:max(44px,calc(var(--h,96px)*.5));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed rgba(255,255,255,.34);background:rgba(255,255,255,.04);color:rgba(255,255,255,.72);display:grid;place-items:center;padding:0;pointer-events:auto;cursor:pointer;animation:a1pulse 3.2s ease-in-out infinite}
+#lgOrb .a1ghost,#lgOrb .a1portal{display:none!important}
+#lgOrb .a1body{z-index:1;flex:none;min-height:0;width:100%;height:min(360px,78vw)!important;animation:none}
+.lgx-in{display:flex;gap:.5rem}.lgx-in input{flex:1;min-width:0;background:#0b0b0b;border:1px solid var(--ln);border-radius:99px;color:#fff;padding:.6rem 1rem;font:inherit;font-size:16px}
+.lgx-in button{border:0;border-radius:99px;background:#fff;color:#000;padding:0 1.1rem;font-size:.85rem}
+</style>
+</head></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="intro-in"><div class="intro-logo"><i class="intro-ring"></i><span class="intro-name">A001<i class="intro-cur"></i></span></div><div class="intro-by">by <b>ENVYRΛ</b></div></div></div>
 <nav aria-label="Principal"><div class="w"><a class="nb-logo" href="index.html" aria-label="Envyra, inicio"><b><i class="ring"></i>ENVYRΛ<span class="sl">/ A001</span></b></a>
-<div class="nv"><a href="#specs">Especificaciones</a><a href="#funciones">Funciones</a><a href="#api">API</a><a href="#config">Configuración</a></div>
+<div class="nv"><a href="#specs">Especificaciones</a><a href="#living-glass">Living Glass</a><a href="#en-accion">En acción</a><a href="#funciones">Funciones</a><a href="#api">API</a><a href="#config">Configuración</a></div>
 <div class="na"><a class="tx" href="index.html">Inicio</a><span class="sep" aria-hidden="true"></span><button type="button" class="btn w1" data-dl>Descargar</button><button type="button" class="nb-burger" id="nbBurger" aria-expanded="false" aria-controls="mob" aria-label="Abrir menú"><i></i><i></i></button></div></div></nav>
 <div class="mob" id="mob"><h4 class="mono">A001</h4><a class="mob-l" href="#specs">Especificaciones</a><a class="mob-l" href="#funciones">Funciones</a><a class="mob-l" href="#api">API</a><a class="mob-l" href="#config">Configuración</a><a class="mob-l" href="#descarga">Descargar <em>.md</em></a><div class="mob-act"><button type="button" class="btn w1 lg" data-dl>Descargar skillsdata.md</button><a class="btn lg" href="index.html">Volver al inicio</a></div></div>
 <main>
 <section class="hero" id="inicio"><div class="w">
-<a class="pill r" href="#novedades"><i class="orb"></i><b>Nuevo</b><span>Core 1.4.0 ya está disponible ↓</span></a>
+<a class="pill r" href="#novedades"><i class="orb"></i><b>Nuevo</b><span>v1.00 · Core 1.9 ya está disponible ↓</span></a>
 <h1 class="r">A001, el agente de inteligencia artificial <span class="m">de ENVYRΛ.</span></h1>
-<p class="sub r">Más cercano, con Modo exterior y con el contexto de cada función. Esto es todo lo que trajo la última actualización.</p>
+<p class="sub r">Te conoce, tiene cuerpo y viaja con vos. Esto es todo lo que trajo la versión 1.00.</p>
 <div class="row r"><button type="button" class="btn w1 lg" data-dl>Descargar skillsdata.md</button><a class="btn lg" href="#specs">Ver especificaciones</a></div>
 <div class="pl bx r" id="novedades">
-<div><span class="ct"><span class="mono">Nuevo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><b>Modo exterior</b><p>Búsqueda en internet con una animación de escaneo y fuentes citadas.</p></div>
-<div><span class="ct"><span class="mono">Mejorado</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6L21 9.5l-4.5 4.3 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.5l6.4-.9L12 3z"/></svg></span><b>Personalidad y contexto</b><p>Tono cercano y amigable, y conocimiento de cada función del chat.</p></div>
-<div><span class="ct"><span class="mono">Quitado</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><circle cx="12" cy="12" r="9"/></svg></span><b>Conectores</b><p>Menos piezas: el chat va directo al núcleo de A001.</p></div>
+<div><span class="ct"><span class="mono">Nuevo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><b>A001 te conoce</b><p>Te pregunta tu nombre y tu rol la primera vez y te habla a tu medida.</p></div>
+<div><span class="ct"><span class="mono">Nuevo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6L21 9.5l-4.5 4.3 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.5l6.4-.9L12 3z"/></svg></span><b>Living Glass y Teleport</b><p>Un cuerpo de cristal que reacciona a la charla y una bolita que viaja entre tus dispositivos.</p></div>
+<div><span class="ct"><span class="mono">Nuevo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><circle cx="12" cy="12" r="9"/></svg></span><b>Voces y Conexiones</b><p>Nuevas voces, modo emocional, «Oye A001», ENVYRA CLOUD, contactos, webhooks y empresa.</p></div>
 </div></div></section>
 
 <section id="hola"><div class="w hola"><h2 class="r">Di hola a <span class="m">A001!</span></h2><p class="r">Escribí tu primer mensaje y seguimos la conversación en el chat.</p>
 <form class="ask r" id="ask" autocomplete="off"><textarea id="askIn" rows="1" placeholder="Escribí algo para empezar…" aria-label="Mensaje para A001" maxlength="4000"></textarea><button class="ask-go" id="askGo" type="submit" aria-label="Enviar a A001" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
 <div class="ask-chips r"><button type="button" data-p="Ayudame a desarrollar una idea desde cero.">Idea</button><button type="button" data-p="Analizá este problema y proponé una solución paso a paso.">Problema</button><button type="button" data-p="Ayudame a escribir un texto claro y profesional.">Contenido</button><button type="button" data-p="Explicame un tema complejo de forma sencilla, con ejemplos.">Aprender</button></div></div></section>
 
+<section id="living-glass" class="lg"><div class="w">
+<div class="head r"><span class="mono">Living Glass</span><h2>El cuerpo de A001 <span class="m">se adapta a la charla.</span></h2><p>Una esfera de cristal que escucha lo que decís y cambia de forma, de ánimo y de luz con cada respuesta. Probalo: elegí un mensaje.</p></div>
+<div class="lgx r">
+<div class="lgx-orb" id="lgOrb"><i class="lgx-glow"></i>
+<div class="a1body" id="a1body" aria-hidden="true"><canvas id="a1c"></canvas></div>
+<div class="lgx-tag"><span id="lgForma">Forma · esfera</span><span id="lgMood">Estado · en calma</span></div></div>
+<div class="lgx-chat"><div class="lgx-msgs" id="lgMsgs" aria-live="polite"><p class="a">Hola, soy A001. Escribime algo y mirá cómo me adapto.</p></div>
+<div class="lgx-chips" id="lgChips"><button data-r="Dale, acá va la función en JavaScript, con el código listo para pegar y probar.">Escribime una función en JavaScript</button><button data-r="Planteo la ecuación, calculo la integral paso a paso y verifico el resultado.">Resolvé una integral</button><button data-r="Acá estoy. Un abrazo grande: contame con calma qué pasó, sin apuro.">Hoy me siento medio bajoneado</button><button data-r="Programé tu temporizador de diez minutos. Te aviso apenas suene el reloj.">Ponete un temporizador de 10 minutos</button><button data-r="Voy a buscar en internet y te cito las fuentes. ¿Querés alguna zona en particular?">¿Qué hay de nuevo en el mundo?</button><button data-r="¡De nada! Un placer ayudarte, para eso estoy.">¡Gracias, A001!</button></div>
+<form class="lgx-in" id="lgForm" autocomplete="off"><input id="lgIn" placeholder="O escribile algo: asado, música, plata, viaje…" maxlength="80" aria-label="Escribile a A001"><button type="submit">Enviar</button></form></div>
+</div></div></section>
+<section id="en-accion"><div class="w"><div class="head r"><span class="mono">En acción</span><h2>Cada función, <span class="m">como se adapta a vos.</span></h2><p>Tocá una función y probala acá mismo.</p></div>
+<div class="act r"><div class="act-tabs" id="actTabs" role="tablist"></div><div class="act-stage" id="actStage" aria-live="polite"></div></div></div></section>
 <section id="specs"><div class="w"><div class="head r"><span class="mono">Especificaciones</span><h2>Lo que hay <span class="m">bajo el motor.</span></h2><p>Datos del core y de la interfaz.</p></div>
-<div class="grid"><div class="card r"><span class="mono">Core</span><h3>ENVYRA A001 1.4.0</h3><p>Edge Function clever-action en Supabase, con reintentos y paso automático entre modelos.</p></div><div class="card r"><span class="mono">Modelo</span><h3>nemotron-3.5-super-vl:free</h3><p>Multimodal vía OpenRouter. El modelo principal y los respaldos se configuran por secrets.</p></div><div class="card r"><span class="mono">Idioma</span><h3>Español rioplatense</h3><p>Voseo, tono cercano y amigable, sin perder precisión.</p></div><div class="card r"><span class="mono">Visión</span><h3>PNG · JPG · WEBP · GIF</h3><p>Lee y describe imágenes. Hasta 3 por mensaje en el chat; no las genera.</p></div><div class="card r"><span class="mono">Modo exterior</span><h3>Búsqueda en internet</h3><p>Fuentes citadas y tope por hora. Pide tu zona si buscás algo cercano.</p></div><div class="card r"><span class="mono">Contexto</span><h3>Conoce cada función</h3><p>Recibe el estado del Modo exterior en cada consulta y explica cada función.</p></div></div><div class="tbw bx r"><table class="tb"><tr><th>Límite del core</th><th>Valor</th></tr><tr><td>Tokens de salida</td><td>6.000</td></tr><tr><td>Mensaje del usuario</td><td>hasta 20.000 caracteres</td></tr><tr><td>Historial al modelo</td><td>20 turnos · 60.000 caracteres</td></tr><tr><td>Imágenes por pedido</td><td>hasta 4</td></tr><tr><td>Intentos por modelo</td><td>2 (45 s; 70 s con búsqueda)</td></tr><tr><td>Tiempo total</td><td>110 s</td></tr><tr><td>Búsquedas del Modo exterior</td><td>20 por usuario por hora</td></tr></table></div></div></section>
+<div class="grid"><div class="card r"><span class="mono">Core</span><h3>ENVYRA A001 1.9.0</h3><p>Edge Function en Supabase con reintentos, perfil del usuario en cada consulta y paso automático entre modelos.</p></div><div class="card r"><span class="mono">Modelo</span><h3>Base + Deep</h3><p>Nemotron 3.5 Super para el día a día y Nemotron 3 Ultra para matemática, física y programación. Si Deep falla, vuelve a Base.</p></div><div class="card r"><span class="mono">Idioma</span><h3>Español rioplatense</h3><p>Voseo, tono cercano y amigable, sin perder precisión.</p></div><div class="card r"><span class="mono">Visión</span><h3>PNG · JPG · WEBP · GIF</h3><p>Lee y describe imágenes. Hasta 3 por mensaje en el chat; no las genera.</p></div><div class="card r"><span class="mono">Modo exterior</span><h3>Búsqueda en internet</h3><p>Fuentes citadas y tope por hora. Pide tu zona si buscás algo cercano.</p></div><div class="card r"><span class="mono">Contexto</span><h3>Conoce cada función</h3><p>Recibe tu perfil (nombre y rol) y el estado del Modo exterior en cada consulta.</p></div></div><div class="tbw bx r"><table class="tb"><tr><th>Límite del core</th><th>Valor</th></tr><tr><td>Tokens de salida</td><td>6.000</td></tr><tr><td>Mensaje del usuario</td><td>hasta 20.000 caracteres</td></tr><tr><td>Historial al modelo</td><td>20 turnos · 60.000 caracteres</td></tr><tr><td>Imágenes por pedido</td><td>hasta 4</td></tr><tr><td>Intentos por modelo</td><td>2 (45 s; 70 s con búsqueda)</td></tr><tr><td>Tiempo total</td><td>110 s</td></tr><tr><td>Búsquedas del Modo exterior</td><td>20 por usuario por hora</td></tr></table></div></div></section>
 
 <section id="funciones"><div class="w"><div class="head r"><span class="mono">Funciones</span><h2>Todo lo que A001 <span class="m">conoce y explica.</span></h2><p>Cada función del chat, para guiarte cuando preguntes “¿cómo hago…?”.</p></div>
-<div class="grid"><div class="card r"><span class="mono">Cuenta</span><h3>ENVYRA ID</h3><p>Inicio de sesión, registro y recuperación de contraseña.</p></div><div class="card r"><span class="mono">Historial</span><h3>Conversaciones</h3><p>Se guardan en el dispositivo, por cuenta. Nueva conversación con Ctrl/Cmd + K.</p></div><div class="card r"><span class="mono">Atajos</span><h3>Idea · Problema · Contenido · Aprender</h3><p>Mensajes de arranque en un toque.</p></div><div class="card r"><span class="mono">Imágenes</span><h3>Adjuntar, pegar o arrastrar</h3><p>Para que A001 las analice y responda sobre ellas.</p></div><div class="card r"><span class="mono">Personalizar</span><h3>Temas y colores</h3><p>Intensidad, cristal, redondeo, animación, ondas, cuadrícula y tipografía.</p></div><div class="card r"><span class="mono">Voz</span><h3>Micrófono y lectura</h3><p>Voz, velocidad, tono, leer respuestas y modo conversación.</p></div><div class="card r"><span class="mono">Teclado</span><h3>Ctrl/Cmd + K · / · Esc</h3><p>Nueva conversación, enfocar el texto, cerrar paneles y detener la voz.</p></div><div class="card r"><span class="mono">Límites</span><h3>Lo que no tiene</h3><p>Sin conectores, sin documentos adjuntos, sin memoria entre conversaciones.</p></div></div></div></section>
+<div class="grid"><div class="card r"><span class="mono">Cuenta</span><h3>ENVYRA ID</h3><p>Inicio de sesión, registro y recuperación de contraseña.</p></div><div class="card r"><span class="mono">Historial</span><h3>Conversaciones</h3><p>Se guardan en el dispositivo, por cuenta. Nueva conversación con Ctrl/Cmd + K.</p></div><div class="card r"><span class="mono">Atajos</span><h3>Idea · Problema · Contenido · Aprender</h3><p>Mensajes de arranque en un toque.</p></div><div class="card r"><span class="mono">Imágenes</span><h3>Adjuntar, pegar o arrastrar</h3><p>Para que A001 las analice y responda sobre ellas.</p></div><div class="card r"><span class="mono">Personalizar</span><h3>Temas y colores</h3><p>Intensidad, cristal, redondeo, animación, ondas, cuadrícula y tipografía.</p></div><div class="card r"><span class="mono">Voz</span><h3>Micrófono y lectura</h3><p>Voz, velocidad, tono, leer respuestas y modo conversación.</p></div><div class="card r"><span class="mono">Teclado</span><h3>Ctrl/Cmd + K · / · Esc</h3><p>Nueva conversación, enfocar el texto, cerrar paneles y detener la voz.</p></div><div class="card r"><span class="mono">Límites</span><h3>Lo que no tiene</h3><p>Sin documentos adjuntos (solo imágenes) y sin memoria entre charlas: solo recuerda tu perfil y ENVYRA CLOUD.</p></div></div></div></section>
 
-<section id="flujo"><div class="w"><div class="head r"><span class="mono">Flujo</span><h2>Del mensaje <span class="m">a la respuesta.</span></h2></div><div class="steps"><div class="r"><span class="mono">01</span><b>Mensaje</b><p>El usuario escribe, adjunta imágenes o activa el Modo exterior.</p></div><div class="r"><span class="mono">02</span><b>Core</b><p>Valida el pedido y arma el hilo de la conversación.</p></div><div class="r"><span class="mono">03</span><b>Modelo</b><p>Responde; si falla, pasa al respaldo.</p></div><div class="r"><span class="mono">04</span><b>Respuesta</b><p>Texto, fuentes y estado del Modo exterior.</p></div></div></div></section>
+<section id="flujo"><div class="w"><div class="head r"><span class="mono">Flujo</span><h2>Del mensaje <span class="m">a la respuesta.</span></h2></div><div class="steps"><div class="r"><span class="mono">01</span><b>Mensaje</b><p>El usuario escribe, adjunta imágenes o activa el Modo exterior.</p></div><div class="r"><span class="mono">02</span><b>Core</b><p>Valida el pedido, suma tu perfil y arma el hilo de la conversación.</p></div><div class="r"><span class="mono">03</span><b>Modelo</b><p>Responde; si falla, pasa al respaldo.</p></div><div class="r"><span class="mono">04</span><b>Respuesta</b><p>Texto, fuentes y estado del Modo exterior.</p></div></div></div></section>
 
 <section id="api"><div class="w"><div class="head r"><span class="mono">API</span><h2>Un endpoint, <span class="m">sesión de ENVYRA ID.</span></h2><p>Si ningún modelo responde, devuelve 502 con un campo <code>code</code> que resume la causa.</p></div>
 <div class="sp"><div class="bx cb r"><span class="mono"><span>POST /functions/v1/clever-action</span><span>Pedido</span></span><pre>{
@@ -248,13 +309,13 @@ html.introing .intro{display:grid}
 <footer><div class="w">
 <div class="f1"><b>ENVYRΛ</b><p>Elevando ideas al mundo digital. Diseñamos y construimos sistemas que ponen a las empresas en movimiento.</p><a class="btn" href="index.html">Volver al inicio</a></div>
 <div><h3>Productos</h3><ul><li><a href="ENVYRAINTELLIGENCE.html">ENVYRA INTELLIGENCE</a></li><li><a href="envyra-cloud.html">ENVYRA CLOUD</a></li><li><a href="https://envyra23.github.io/MotionLayersEngine-/" target="_blank" rel="noopener">MotionLayers Engine</a></li><li><a href="https://envyra23.github.io/REACH/" target="_blank" rel="noopener">Envyra Reach</a></li></ul></div>
-<div><h3>A001</h3><ul><li><a href="#specs">Especificaciones</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#api">API</a></li><li><a href="#descarga">skillsdata.md</a></li></ul></div>
+<div><h3>A001</h3><ul><li><a href="#specs">Especificaciones</a></li><li><a href="#living-glass">Living Glass</a><a href="#en-accion">En acción</a><a href="#funciones">Funciones</a></li><li><a href="#api">API</a></li><li><a href="#descarga">skillsdata.md</a></li></ul></div>
 <div><h3>Conectar</h3><ul><li><a href="index.html">Inicio</a></li><li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li><li><a href="https://github.com/envyra23" target="_blank" rel="noopener">GitHub</a></li></ul></div>
 <div class="fb mono"><span>© <span id="yr">2026</span> Envyra. Todos los derechos reservados.</span><a href="#inicio">Volver arriba ↑</a></div>
 </div></footer>
 <div id="t" role="status"></div>
 <script>
-const MD="# ENVYRA A001 — Datos de la actualización\n\nFecha de la actualización: 13 de noviembre de 2026\nAplicación: A001 by ENVYRA (Beta, archivo `aiupdates.html`)\nCore: ENVYRA A001 Core **1.4.0** (archivo `a001-core.ts`, función `clever-action` en Supabase)\nModelo principal: `nvidia/nemotron-3.5-super-vl:free` (vía OpenRouter)\n\n---\n\n## 1. Resumen de cambios\n\n| Área | Cambio |\n|---|---|\n| App (HTML) | El botón **Web** pasó a llamarse **Modo exterior**, con animación de escaneo y mensaje de bienvenida |\n| App (HTML) | Se eliminaron **todos los conectores** (botones, panel, lógica y avisos) |\n| Core | Personalidad más **amigable y cercana** |\n| Core | Contexto completo de la app: A001 conoce todas las funciones |\n| Core | A001 recibe el **estado del Modo exterior** en cada consulta |\n| Core | Se quitaron las referencias a conectores y Memory Cards |\n| Core | Mejor manejo del error 429 y código de diagnóstico en los 502 |\n\n---\n\n## 2. Modo exterior\n\n### Qué es\nEs el antiguo botón \"Web\". Se encuentra en la barra bajo la caja de texto (chip con ícono de globo). Activa la búsqueda en internet de A001. Por debajo usa la misma herramienta de búsqueda web; solo cambió el nombre y la experiencia.\n\n### Comportamiento al activarlo\n1. Aparece una tarjeta flotante con un radar giratorio, ondas y una barra de progreso.\n2. Muestra el texto \"Escaneando el exterior…\" durante unos 1,7 segundos.\n3. Luego muestra el mensaje: *\"Bienvenido al modo mundo exterior activado, puedes consultarme cosas más específicas como lugares para comer cerca de tu ubicación actual :)\"*\n4. La tarjeta se oculta sola a los 8 segundos.\n\n### Comportamiento al desactivarlo\nLa tarjeta se cierra y aparece el aviso \"Modo exterior desactivado.\"\n\n### Detalles técnicos\n- El estado se guarda en el navegador (clave `envyra_a001_web`), por lo que se recuerda al volver.\n- La animación respeta la preferencia de sistema \"reducir movimiento\".\n- El cliente envía `web: true` al core cuando está activado.\n- Las fuentes usadas se muestran bajo la respuesta, en una fila \"Fuentes\".\n\n### Limitación importante sobre la ubicación\nLa app **no envía la ubicación del usuario** (no usa GPS ni geolocalización del navegador). Por eso el core le indica a A001 que, si le piden algo \"cerca de mí\", **pregunte primero la ciudad o el barrio** y nunca lo adivine. Si se quiere que use la ubicación real, habría que pedir el permiso de geolocalización y enviarla en el pedido (pendiente).\n\n---\n\n## 3. Conectores eliminados\n\nSe quitó por completo la función de conectores (Conector ENVYRA CLOUD, SKILL-001):\n\n- Botón \"Conectores\" de la barra superior.\n- Ícono del enchufe en la esquina superior derecha.\n- Chip \"Conector\" de la barra del chat.\n- Panel lateral de conectores (base de datos, tablas, síntesis, registro de operaciones).\n- Lógica que adjuntaba datos de la base a los mensajes.\n- Aviso \"Datos del conector\" en las respuestas.\n- Estilos y código asociados.\n\nSe conservó la función que reintenta el envío cuando el servidor falla (`postRetry`).\n\nAhora el chat envía únicamente: el mensaje, el historial de la conversación y si el Modo exterior está activado.\n\n---\n\n## 4. Core A001 v1.4\n\n### 4.1 Personalidad\n- Español rioplatense con voseo natural.\n- Tono cálido y conversacional, con humor liviano cuando corresponde.\n- Uno o dos emojis como máximo por respuesta, solo si suman calidez.\n- Empática: si el tema es serio o la persona está mal, baja el tono y acompaña.\n- Celebra los avances y corrige con tacto.\n- **Sin perder precisión:** no adula, no da la razón por quedar bien, no exagera y adapta el estilo al usuario.\n\n### 4.2 Contexto de la aplicación\nEl core incluye una sección donde A001 aprende todas las funciones de la app para poder guiar al usuario:\n\n**Cuenta y acceso**\n- Inicio de sesión con ENVYRA ID (también crear cuenta y recuperar contraseña).\n- Con sesión iniciada, el botón pasa a \"Mi Envyra ID\".\n- \"Cerrar sesión\" al final del menú lateral.\n\n**Chat**\n- Envío con el botón \"Enviar\" o con Enter.\n- Atajos rápidos: **Idea**, **Problema**, **Contenido** y **Aprender**.\n- Las respuestas se muestran con formato (negritas, listas, títulos, bloques de código).\n\n**Historial**\n- Menú lateral con \"Recientes\" y \"Nueva conversación\".\n- Las conversaciones se guardan **en el dispositivo**, separadas por cuenta; pueden no aparecer en otro dispositivo o navegador.\n\n**Imágenes (visión)**\n- Se adjuntan con el botón de imagen, pegando desde el portapapeles o arrastrando.\n- Formatos: PNG, JPG, WEBP y GIF. Hasta 3 por mensaje.\n- A001 puede ver y describir imágenes, pero **no generarlas ni editarlas**.\n\n**Modo exterior**\n- Ver la sección 2.\n\n**Personalizar**\n- Temas predefinidos (Monocromo, Grafito, entre otros).\n- Colores: Resplandor, Contraste, Horizonte, Fondo, Tarjeta de chat y Botón.\n- Ajustes: Intensidad, Cristal, Redondeo y Animación.\n- Interruptores de Ondas y Cuadrícula.\n- Tipografía: Sans, Mono o Serif.\n- Botón \"Restablecer\".\n\n**Voz** (en navegadores compatibles)\n- Micrófono para dictar mensajes.\n- Elección de voz, velocidad y tono, con \"Probar voz\".\n- \"Leer respuestas\" y botón para escuchar cada respuesta.\n- \"Modo conversación\": hablar, escuchar la respuesta y volver a hablar. Se detiene con Esc.\n\n**Atajos de teclado**\n- `Ctrl/Cmd + K`: nueva conversación.\n- `/`: enfocar la caja de texto.\n- `Esc`: cerrar paneles y detener la voz.\n\n**Lo que la app NO tiene**\n- Conectores ni acceso a bases de datos del usuario.\n- Adjuntar documentos (PDF, Word, Excel): solo imágenes.\n- Memoria entre conversaciones distintas.\n- Ejecución de código ni acceso a otros servicios por cuenta propia.\n- Conocimiento de la ubicación real del usuario.\n\n### 4.3 Estado del Modo exterior en cada consulta\nEn cada pedido, el core le informa a A001 en qué estado está el Modo exterior, para que no prometa lo que no puede hacer:\n\n| Estado | Significado | Qué hace A001 |\n|---|---|---|\n| `on` | Activado y funcionando | Puede buscar; cita fuentes; pide la zona si hace falta |\n| `off` | Desactivado | Responde con lo que sabe; si hace falta información actual, sugiere activar el chip |\n| `limit` | Alcanzó el tope de búsquedas por hora | Responde sin buscar y avisa que más tarde podrá usarlo |\n| `disabled` | Desactivado en el servidor | Responde sin buscar y aclara que puede estar desactualizado |\n| `unavailable` | La búsqueda falló en este momento | Responde sin buscar y sugiere probar más tarde |\n\n### 4.4 Otros cambios técnicos del core\n- Temperatura subida de 0.7 a 0.75 para un tono más natural.\n- Si recibe un **429** y hay un modelo de respaldo configurado, pasa **de inmediato** al siguiente modelo en vez de reintentar el mismo.\n- Si ya no quedan más modelos, espera 3 segundos antes de reintentar un 429.\n- Los errores **502** incluyen ahora un campo `code` con la causa resumida (por ejemplo, `nvidia/nemotron-3.5-super-vl:free HTTP 429`). Se ve en la pestaña Network del navegador.\n- Versión de respuesta: `1.4.0`.\n\n---\n\n## 5. Configuración del core (Supabase → Edge Functions → Secrets)\n\n| Secret | Para qué sirve | Por defecto |\n|---|---|---|\n| `OPENROUTER_API_KEY` | Clave de OpenRouter (obligatoria) | — |\n| `A001_MODEL` | Modelo principal | `nvidia/nemotron-3.5-super-vl:free` |\n| `A001_FALLBACK_MODELS` | Modelos de respaldo, separados por coma | vacío |\n| `A001_WEB_SEARCH` | Poner `off` para apagar el Modo exterior en el servidor | `on` |\n| `A001_SEARCH_ENGINE` | Motor de búsqueda (exa, native, parallel, firecrawl) | automático |\n| `A001_WEB_PER_HOUR` | Tope de búsquedas por usuario por hora | 20 |\n\nNotas:\n- La búsqueda web tiene un costo aparte en créditos de OpenRouter, incluso con modelos gratuitos.\n- El tope por usuario se guarda en memoria y se reinicia si la instancia se recicla.\n- Tras cambiar el código o los secrets hay que **volver a desplegar** la función.\n\nLímites internos del core: 6.000 tokens de salida, 2 intentos por modelo, 45 segundos por intento (70 con búsqueda), 110 segundos en total, mensajes de hasta 20.000 caracteres, historial de hasta 20 turnos y 60.000 caracteres, hasta 4 imágenes por pedido.\n\n---\n\n## 6. Problema detectado: error 502 por límite de uso (429)\n\n**Síntoma:** el chat falla y la función `clever-action` devuelve 502.\n\n**Causa confirmada en los logs:** `OpenRouter error: nvidia/nemotron-3.5-super-vl:free HTTP 429 — Rate limit exceeded`. El modelo gratuito rechaza los pedidos por límite de uso. No es un error del código ni de la app.\n\n### Límites de los modelos gratuitos (`:free`) según la documentación de OpenRouter\n- 20 pedidos por minuto.\n- Con menos de 10 USD de crédito comprado en total: **50 pedidos por día**, contados entre todos los modelos gratuitos juntos.\n- Con 10 USD o más comprados: **1.000 pedidos por día**.\n- Crear otra clave API u otra cuenta **no** cambia los límites (la capacidad se controla de forma global).\n- Los modelos pagos no tienen tope de pedidos a nivel de plataforma.\n\n### Cuándo se reinicia el límite diario\n- La documentación indica que el contador diario de modelos gratuitos se reinicia a la **medianoche UTC**, que equivale a las **21:00 en Buenos Aires** (UTC-3).\n- **Precaución:** otro sitio que revisa esa documentación señala que la zona horaria del reinicio no está declarada de forma explícita. Se considera probable, no garantizado.\n- Esto solo aplica si el 429 es por el **tope diario**. Si es por minuto o por saturación del proveedor, no hay hora de reinicio.\n\n### Cómo saber cuál límite es\n1. Leer el mensaje completo del 429 en los logs de Supabase (Edge Functions → `clever-action` → Logs).\n2. Hacer un GET a `https://openrouter.ai/api/v1/key` con la clave API para ver el uso del día y si la cuenta está en nivel gratuito.\n\n### Soluciones\n1. Esperar al reinicio (si es el tope diario).\n2. Cargar 10 USD una sola vez (sube el tope diario a 1.000).\n3. Usar un modelo pago como principal o respaldo.\n4. Configurar `A001_FALLBACK_MODELS`. Un respaldo **gratuito** comparte el cupo diario de la cuenta, así que solo ayuda si el problema es la saturación de un proveedor; un respaldo de otro proveedor sirve contra eso.\n\n---\n\n## 7. Archivos de la actualización\n\n| Archivo | Contenido |\n|---|---|\n| `aiupdates.html` | Aplicación web: Modo exterior con animación, sin conectores |\n| `a001-core.ts` | Core v1.4 para la Edge Function `clever-action` |\n| `skillsdata.md` | Este documento |\n\n---\n\n## 8. Pendientes y notas\n\n- **Ubicación real:** no está implementada; hoy A001 pregunta la ciudad o el barrio.\n- **Pruebas:** los cambios del HTML se revisaron por sintaxis, pero conviene probarlos en el navegador, junto con el despliegue del core.\n- **Modelo de respaldo:** configurar al menos uno para evitar caídas por límites de uso.\n- **Pie de la app:** muestra \"ENVYRA Intelligence · Nemotron 3.5 Super · v0.5 Beta\"; actualizar si se cambia de modelo.\n- **Privacidad del modelo gratuito:** la página del modelo advierte que el endpoint gratuito registra el uso y que no se debe subir información confidencial ni datos personales.\n";
+const MD="# ENVYRA A001 — Datos de la actualización\n\nVersión 1.00 (Core 1.9.0): perfil del usuario (nombre y rol), Living Glass, Teleport, nuevas voces, modo emocional, «Oye A001», ENVYRA CLOUD, contactos, webhooks, empresa, modo deep y compatibilidad con celulares.\n\nFecha de la actualización: 13 de noviembre de 2026\nAplicación: A001 by ENVYRA (Beta, archivo `aiupdates.html`)\nCore: ENVYRA A001 Core **1.4.0** (archivo `a001-core.ts`, función `clever-action` en Supabase)\nModelo principal: `nvidia/nemotron-3.5-super-vl:free` (vía OpenRouter)\n\n---\n\n## 1. Resumen de cambios\n\n| Área | Cambio |\n|---|---|\n| App (HTML) | El botón **Web** pasó a llamarse **Modo exterior**, con animación de escaneo y mensaje de bienvenida |\n| App (HTML) | Se eliminaron **todos los conectores** (botones, panel, lógica y avisos) |\n| Core | Personalidad más **amigable y cercana** |\n| Core | Contexto completo de la app: A001 conoce todas las funciones |\n| Core | A001 recibe el **estado del Modo exterior** en cada consulta |\n| Core | Se quitaron las referencias a conectores y Memory Cards |\n| Core | Mejor manejo del error 429 y código de diagnóstico en los 502 |\n\n---\n\n## 2. Modo exterior\n\n### Qué es\nEs el antiguo botón \"Web\". Se encuentra en la barra bajo la caja de texto (chip con ícono de globo). Activa la búsqueda en internet de A001. Por debajo usa la misma herramienta de búsqueda web; solo cambió el nombre y la experiencia.\n\n### Comportamiento al activarlo\n1. Aparece una tarjeta flotante con un radar giratorio, ondas y una barra de progreso.\n2. Muestra el texto \"Escaneando el exterior…\" durante unos 1,7 segundos.\n3. Luego muestra el mensaje: *\"Bienvenido al modo mundo exterior activado, puedes consultarme cosas más específicas como lugares para comer cerca de tu ubicación actual :)\"*\n4. La tarjeta se oculta sola a los 8 segundos.\n\n### Comportamiento al desactivarlo\nLa tarjeta se cierra y aparece el aviso \"Modo exterior desactivado.\"\n\n### Detalles técnicos\n- El estado se guarda en el navegador (clave `envyra_a001_web`), por lo que se recuerda al volver.\n- La animación respeta la preferencia de sistema \"reducir movimiento\".\n- El cliente envía `web: true` al core cuando está activado.\n- Las fuentes usadas se muestran bajo la respuesta, en una fila \"Fuentes\".\n\n### Limitación importante sobre la ubicación\nLa app **no envía la ubicación del usuario** (no usa GPS ni geolocalización del navegador). Por eso el core le indica a A001 que, si le piden algo \"cerca de mí\", **pregunte primero la ciudad o el barrio** y nunca lo adivine. Si se quiere que use la ubicación real, habría que pedir el permiso de geolocalización y enviarla en el pedido (pendiente).\n\n---\n\n## 3. Conectores eliminados\n\nSe quitó por completo la función de conectores (Conector ENVYRA CLOUD, SKILL-001):\n\n- Botón \"Conectores\" de la barra superior.\n- Ícono del enchufe en la esquina superior derecha.\n- Chip \"Conector\" de la barra del chat.\n- Panel lateral de conectores (base de datos, tablas, síntesis, registro de operaciones).\n- Lógica que adjuntaba datos de la base a los mensajes.\n- Aviso \"Datos del conector\" en las respuestas.\n- Estilos y código asociados.\n\nSe conservó la función que reintenta el envío cuando el servidor falla (`postRetry`).\n\nAhora el chat envía únicamente: el mensaje, el historial de la conversación y si el Modo exterior está activado.\n\n---\n\n## 4. Core A001 v1.4\n\n### 4.1 Personalidad\n- Español rioplatense con voseo natural.\n- Tono cálido y conversacional, con humor liviano cuando corresponde.\n- Uno o dos emojis como máximo por respuesta, solo si suman calidez.\n- Empática: si el tema es serio o la persona está mal, baja el tono y acompaña.\n- Celebra los avances y corrige con tacto.\n- **Sin perder precisión:** no adula, no da la razón por quedar bien, no exagera y adapta el estilo al usuario.\n\n### 4.2 Contexto de la aplicación\nEl core incluye una sección donde A001 aprende todas las funciones de la app para poder guiar al usuario:\n\n**Cuenta y acceso**\n- Inicio de sesión con ENVYRA ID (también crear cuenta y recuperar contraseña).\n- Con sesión iniciada, el botón pasa a \"Mi Envyra ID\".\n- \"Cerrar sesión\" al final del menú lateral.\n\n**Chat**\n- Envío con el botón \"Enviar\" o con Enter.\n- Atajos rápidos: **Idea**, **Problema**, **Contenido** y **Aprender**.\n- Las respuestas se muestran con formato (negritas, listas, títulos, bloques de código).\n\n**Historial**\n- Menú lateral con \"Recientes\" y \"Nueva conversación\".\n- Las conversaciones se guardan **en el dispositivo**, separadas por cuenta; pueden no aparecer en otro dispositivo o navegador.\n\n**Imágenes (visión)**\n- Se adjuntan con el botón de imagen, pegando desde el portapapeles o arrastrando.\n- Formatos: PNG, JPG, WEBP y GIF. Hasta 3 por mensaje.\n- A001 puede ver y describir imágenes, pero **no generarlas ni editarlas**.\n\n**Modo exterior**\n- Ver la sección 2.\n\n**Personalizar**\n- Temas predefinidos (Monocromo, Grafito, entre otros).\n- Colores: Resplandor, Contraste, Horizonte, Fondo, Tarjeta de chat y Botón.\n- Ajustes: Intensidad, Cristal, Redondeo y Animación.\n- Interruptores de Ondas y Cuadrícula.\n- Tipografía: Sans, Mono o Serif.\n- Botón \"Restablecer\".\n\n**Voz** (en navegadores compatibles)\n- Micrófono para dictar mensajes.\n- Elección de voz, velocidad y tono, con \"Probar voz\".\n- \"Leer respuestas\" y botón para escuchar cada respuesta.\n- \"Modo conversación\": hablar, escuchar la respuesta y volver a hablar. Se detiene con Esc.\n\n**Atajos de teclado**\n- `Ctrl/Cmd + K`: nueva conversación.\n- `/`: enfocar la caja de texto.\n- `Esc`: cerrar paneles y detener la voz.\n\n**Lo que la app NO tiene**\n- Conectores ni acceso a bases de datos del usuario.\n- Adjuntar documentos (PDF, Word, Excel): solo imágenes.\n- Memoria entre conversaciones distintas.\n- Ejecución de código ni acceso a otros servicios por cuenta propia.\n- Conocimiento de la ubicación real del usuario.\n\n### 4.3 Estado del Modo exterior en cada consulta\nEn cada pedido, el core le informa a A001 en qué estado está el Modo exterior, para que no prometa lo que no puede hacer:\n\n| Estado | Significado | Qué hace A001 |\n|---|---|---|\n| `on` | Activado y funcionando | Puede buscar; cita fuentes; pide la zona si hace falta |\n| `off` | Desactivado | Responde con lo que sabe; si hace falta información actual, sugiere activar el chip |\n| `limit` | Alcanzó el tope de búsquedas por hora | Responde sin buscar y avisa que más tarde podrá usarlo |\n| `disabled` | Desactivado en el servidor | Responde sin buscar y aclara que puede estar desactualizado |\n| `unavailable` | La búsqueda falló en este momento | Responde sin buscar y sugiere probar más tarde |\n\n### 4.4 Otros cambios técnicos del core\n- Temperatura subida de 0.7 a 0.75 para un tono más natural.\n- Si recibe un **429** y hay un modelo de respaldo configurado, pasa **de inmediato** al siguiente modelo en vez de reintentar el mismo.\n- Si ya no quedan más modelos, espera 3 segundos antes de reintentar un 429.\n- Los errores **502** incluyen ahora un campo `code` con la causa resumida (por ejemplo, `nvidia/nemotron-3.5-super-vl:free HTTP 429`). Se ve en la pestaña Network del navegador.\n- Versión de respuesta: `1.4.0`.\n\n---\n\n## 5. Configuración del core (Supabase → Edge Functions → Secrets)\n\n| Secret | Para qué sirve | Por defecto |\n|---|---|---|\n| `OPENROUTER_API_KEY` | Clave de OpenRouter (obligatoria) | — |\n| `A001_MODEL` | Modelo principal | `nvidia/nemotron-3.5-super-vl:free` |\n| `A001_FALLBACK_MODELS` | Modelos de respaldo, separados por coma | vacío |\n| `A001_WEB_SEARCH` | Poner `off` para apagar el Modo exterior en el servidor | `on` |\n| `A001_SEARCH_ENGINE` | Motor de búsqueda (exa, native, parallel, firecrawl) | automático |\n| `A001_WEB_PER_HOUR` | Tope de búsquedas por usuario por hora | 20 |\n\nNotas:\n- La búsqueda web tiene un costo aparte en créditos de OpenRouter, incluso con modelos gratuitos.\n- El tope por usuario se guarda en memoria y se reinicia si la instancia se recicla.\n- Tras cambiar el código o los secrets hay que **volver a desplegar** la función.\n\nLímites internos del core: 6.000 tokens de salida, 2 intentos por modelo, 45 segundos por intento (70 con búsqueda), 110 segundos en total, mensajes de hasta 20.000 caracteres, historial de hasta 20 turnos y 60.000 caracteres, hasta 4 imágenes por pedido.\n\n---\n\n## 6. Problema detectado: error 502 por límite de uso (429)\n\n**Síntoma:** el chat falla y la función `clever-action` devuelve 502.\n\n**Causa confirmada en los logs:** `OpenRouter error: nvidia/nemotron-3.5-super-vl:free HTTP 429 — Rate limit exceeded`. El modelo gratuito rechaza los pedidos por límite de uso. No es un error del código ni de la app.\n\n### Límites de los modelos gratuitos (`:free`) según la documentación de OpenRouter\n- 20 pedidos por minuto.\n- Con menos de 10 USD de crédito comprado en total: **50 pedidos por día**, contados entre todos los modelos gratuitos juntos.\n- Con 10 USD o más comprados: **1.000 pedidos por día**.\n- Crear otra clave API u otra cuenta **no** cambia los límites (la capacidad se controla de forma global).\n- Los modelos pagos no tienen tope de pedidos a nivel de plataforma.\n\n### Cuándo se reinicia el límite diario\n- La documentación indica que el contador diario de modelos gratuitos se reinicia a la **medianoche UTC**, que equivale a las **21:00 en Buenos Aires** (UTC-3).\n- **Precaución:** otro sitio que revisa esa documentación señala que la zona horaria del reinicio no está declarada de forma explícita. Se considera probable, no garantizado.\n- Esto solo aplica si el 429 es por el **tope diario**. Si es por minuto o por saturación del proveedor, no hay hora de reinicio.\n\n### Cómo saber cuál límite es\n1. Leer el mensaje completo del 429 en los logs de Supabase (Edge Functions → `clever-action` → Logs).\n2. Hacer un GET a `https://openrouter.ai/api/v1/key` con la clave API para ver el uso del día y si la cuenta está en nivel gratuito.\n\n### Soluciones\n1. Esperar al reinicio (si es el tope diario).\n2. Cargar 10 USD una sola vez (sube el tope diario a 1.000).\n3. Usar un modelo pago como principal o respaldo.\n4. Configurar `A001_FALLBACK_MODELS`. Un respaldo **gratuito** comparte el cupo diario de la cuenta, así que solo ayuda si el problema es la saturación de un proveedor; un respaldo de otro proveedor sirve contra eso.\n\n---\n\n## 7. Archivos de la actualización\n\n| Archivo | Contenido |\n|---|---|\n| `aiupdates.html` | Aplicación web: Modo exterior con animación, sin conectores |\n| `a001-core.ts` | Core v1.4 para la Edge Function `clever-action` |\n| `skillsdata.md` | Este documento |\n\n---\n\n## 8. Pendientes y notas\n\n- **Ubicación real:** no está implementada; hoy A001 pregunta la ciudad o el barrio.\n- **Pruebas:** los cambios del HTML se revisaron por sintaxis, pero conviene probarlos en el navegador, junto con el despliegue del core.\n- **Modelo de respaldo:** configurar al menos uno para evitar caídas por límites de uso.\n- **Pie de la app:** muestra \"ENVYRA Intelligence · Nemotron 3.5 Super · v0.5 Beta\"; actualizar si se cambia de modelo.\n- **Privacidad del modelo gratuito:** la página del modelo advierte que el endpoint gratuito registra el uso y que no se debe subir información confidencial ni datos personales.\n";
 const $=id=>document.getElementById(id);
 $('yr').textContent=new Date().getFullYear();
 $('raw').textContent=MD;
@@ -331,4 +392,474 @@ document.addEventListener('click',e=>{
   history.pushState(null,'',a.getAttribute('href'));
 });
 })();
-</script></body></html>
+</script><script>
+(()=>{
+const R=document.documentElement,box=document.getElementById('a1body'),cv=document.getElementById('a1c');
+if(!box||!cv)return;
+const KEY='envyra_a001_body',A=window.A001Body={};
+let on=true,ok=false,src={l:()=>0,b:()=>0,s:()=>0};
+
+A.bind=o=>{src=o;};A.enabled=()=>on&&ok;
+/* La respuesta decide la forma, el ánimo y el movimiento */
+const RX=(s,g,w)=>[new RegExp(s,'g'),g,w||1];
+const T=[
+ RX('amor|cari[nñ]o|te quiero|coraz[oó]n|abrazo|pareja|novi[oa]\\b|romanti','❤️',2),
+ RX('\\bidea|creativ|inspir|innov|propuesta|ocurr|brainstorm','💡',2),
+ RX('c[oó]digo|program|javascript|python|html|css|funci[oó]n|\\bbug|\\bapi\\b|script|```|desarroll|framework','</>',2),
+ RX('matem|ecuaci|calcul|f[oó]rmula|integral|derivad|[aá]lgebra|probabilid|porcentaje','∑',2),
+ RX('f[ií]sica|energ[ií]a|el[eé]ctric|fuerza|cu[aá]ntic|voltaje|rayo|bater[ií]a|apag[oó]n','⚡',2),
+ RX('m[uú]sica|canci[oó]n|melod|cantar|guitarra|ritmo|[aá]lbum|playlist','🎵',2),
+ RX('\\bhoras?\\b|reloj|temporizador|alarma|minutos?\\b|cron[oó]metro|recordatorio','⏰',1.5),
+ RX('calendario|fecha|cumplea|evento|reuni[oó]n|turno|agenda','📅',1.5),
+ RX('luna|noche|dormir|sue[nñ]o|descans|madrugada','🌙',1.5),
+ RX('\\bsol\\b|soleado|calor|verano|playa|vacaciones','☀️',1.5),
+ RX('lluvia|llover|paraguas|nublado|clima|pron[oó]stico','☔',1.5),
+ RX('nieve|fr[ií]o|invierno|helad','❄️',1.5),
+ RX('estrella|[eé]xito|logro|felicit|excelente|premio|genial|ganaste','⭐',1.5),
+ RX('trofeo|ganador|victoria|torneo|competenc|campe[oó]n','🏆',2),
+ RX('fuego|asado|parrilla|quemar|encender|picante','🔥',2),
+ RX('comida|receta|cocin|hornear|cena\\b|almuerzo|pizza|restaurante|men[uú]\\b|catering|plato','🍴',2),
+ RX('caf[eé]\\b|desayuno|\\bmate\\b','☕',1.5),
+ RX('[aá]rbol|naturaleza|bosque|planta|jard[ií]n|ecolog|sustentab|ambiente','🌳',1.5),
+ RX('\\bcasa\\b|hogar|vivienda|alquiler|inmueble|departamento|mudanza','🏠',2),
+ RX('dinero|precio|costo|pesos|d[oó]lar|inversi|ahorr|presupuesto|ganancia|cobrar|factura|impuesto','💰',2),
+ RX('crecimiento|ventas|m[eé]trica|gr[aá]fico|tendencia|an[aá]lisis|kpi|reporte|estad[ií]st','📈',2),
+ RX('seguridad|contrase[nñ]a|privacidad|candado|proteg|cifrad|hackeo|phishing|virus','🔒',2),
+ RX('llave|permiso|autoriz|credencial|acceso','🔑',1.5),
+ RX('salud|m[eé]dic|doctor|enfermedad|s[ií]ntoma|hospital|dolor|medicina','✚',2),
+ RX('correo|e-?mail|gmail|mensaje enviado|bandeja','✉️',2),
+ RX('cohete|lanzamiento|startup|despegar|emprend|escalar','🚀',2),
+ RX('libro|leer\\b|aprend|estudi|curso|explic|tutorial|clase|ense[nñ]','📚',1.2),
+ RX('graduaci|universidad|examen|facultad|escuela|t[ií]tulo','🎓',1.5),
+ RX('busc|investig|encontr|fuentes|rastre|averigu','🔍',1.2),
+ RX('lugar|ubicaci|mapa|ciudad|direcci[oó]n|viaj|ruta|c[oó]mo llegar','📍',1.5),
+ RX('avi[oó]n|vuelo|aeropuerto|pasaje|turismo','✈️',2),
+ RX('\\bauto\\b|coche|manej|transporte|nafta|tr[aá]nsito|\\bmoto\\b','🚗',1.5),
+ RX('gato|perro|animal|mascota|veterinari','🐾',2),
+ RX('foto|imagen|c[aá]mara|fotograf','📷',1.5),
+ RX('dise[nñ]o|\\barte\\b|dibuj|paleta|ilustra|logo|marca\\b','🎨',1.5),
+ RX('juego|jugar|videojuego|gamer|consola','🎮',2),
+ RX('trabajo|empresa|negocio|cliente|oficina|proyecto|equipo|b2b|emplead','💼',1.2),
+ RX('\\bia\\b|inteligencia artificial|neuron|machine learning|algoritmo|a001','🧠',1.5),
+ RX('config|ajuste|par[aá]metro|instal|opci[oó]n','⚙️',1.2),
+ RX('celular|tel[eé]fono|\\bapp\\b|aplicaci[oó]n|m[oó]vil','📱',1.3),
+ RX('computadora|notebook|\\bpc\\b|laptop|servidor|\\bcompu\\b','💻',1.3),
+ RX('enlace|\\blink\\b|\\burl\\b|p[aá]gina web|sitio','🔗',1.2),
+ RX('archivo|documento|\\bpdf\\b|adjunt|carpeta|planilla|excel','📎',1.2),
+ RX('notific|aviso|alerta|recordame|avisar','🔔',1.5),
+ RX('\\bhola\\b|buen d[ií]a|buenas|saludos|bienvenid|qu[eé] tal|chau|hasta luego','👋',2),
+ RX('gracias|de nada|con gusto|un placer|agradec','🤝',1.2),
+ RX('error|fallo|problema|no pude|no puedo|lo siento|disculp|lamentablemente|no funciona','!',2),
+ RX('listo|hecho|completad|guardad|correcto|perfecto|confirmad|exitos|ya est[aá]','✔',1.8),
+ RX('\\?|duda|pregunta|no s[eé]\\b|quiz[aá]s|depende|tal vez','?',0.8)
+];
+A.pick=(t,u)=>{
+ t=(t||'').toLowerCase();const head=t.slice(0,180),tail=t.slice(-160),uq=(u||'').toLowerCase().slice(0,200);
+ const tr=t.trim();
+ if(tr.length<40){if(/^(s[ií]|claro|por supuesto|dale|obvio|exacto)\b/.test(tr))return'✔';if(/^no\b/.test(tr))return'✕';}
+ const num=tr.length<90&&(tr.match(/(?:^|[^\w])(-?\d[\d.,:]*%?)(?!\w)/)||[])[1];
+ if(num&&num.length<=5&&!/^\d{1,2}[./]\d{1,2}$/.test(num))return num;
+ let b=0,g='';
+ T.forEach(([re,x,w])=>{const c=(t.match(re)||[]).length,h=(head.match(re)||[]).length,l=(tail.match(re)||[]).length,q=(uq.match(re)||[]).length,s=(Math.min(c,4)+h*1.5+l*.7+q*1.2)*w;if(s>b){b=s;g=x;}});
+ if(g)return g;
+ const e=(t.match(/\p{Extended_Pictographic}/u)||[])[0];return e||(t.length>40?'✨':'');};
+const MOODS=['alegre','calmo','triste','urgente','curioso'];
+A.mood=t=>{t=(t||'').toLowerCase();
+ if(/lo siento|disculp|lamentablemente|no pude|no puedo|desafortunad|perd[oó]n|triste/.test(t))return'triste';
+ if(/error|urgente|cuidado|atenci[oó]n|peligro|alerta|inmediat|cr[ií]tic/.test(t)||(t.match(/!/g)||[]).length>3)return'urgente';
+ if(/\?\s*$/.test(t.trim())||(t.match(/¿/g)||[]).length>1)return'curioso';
+ if(/jaj|😄|😂|😍|🎉|🥳|genial|excelente|felicit|buen[ií]simo|incre[ií]ble|¡/.test(t))return'alegre';
+ return t.length>260?'calmo':'';};
+A.take=t=>{let s='',m='';
+ const x=t.replace(/\[\s*forma\s*:\s*([^\]\n]{1,12})\]/gi,(_,v)=>{s=s||v.trim();return'';}).replace(/\[\s*[aá]nimo\s*:\s*([^\]\n]{1,12})\]/gi,(_,v)=>{m=m||v.trim().toLowerCase();return'';}).replace(/\[\s*(forma|[aá]nimo)\s*:[^\]]{0,12}$/i,'').trim();
+ if(s&&/\p{L}{2}/u.test(s))s=A.pick(s);
+ m=({alegre:'alegre',alegria:'alegre',calmo:'calmo',calma:'calmo',triste:'triste',urgente:'urgente',curioso:'curioso',curiosa:'curioso'})[m]||'';
+ return{text:x,shape:s.slice(0,6),mood:m};};
+A.note=()=>'[CUERPO DE A001]\nTenés un cuerpo de cristal líquido (Living Glass) que se transforma. Al final de cada respuesta agregá dos etiquetas, en una línea aparte: [forma:X] con UN solo emoji o símbolo cuya silueta represente el tema (ej. ❤️ 💡 ⚡ 🔍 ∑ </> ? !, o el número si la respuesta es un número) y [ánimo:Y] con una sola palabra entre alegre, calmo, triste, urgente o curioso. No las menciones ni las expliques.';
+/* WebGL */
+const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+const fail=()=>{box.classList.add('nogl');ok=false;};
+if(!gl){fail();return;}
+const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;};
+const vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 uR,uTilt,uOff,uVel;uniform float uT,uM,uAmp,uTh,uLi,uP,uJig,uDim,uBr,uLoad;uniform sampler2D uA,uB;uniform vec3 uPa,uPb,uC1,uC2,uC3;
+float sd(sampler2D s,vec2 p){return (texture2D(s,vec2(p.x,-p.y)*.5+.5).r-.5)+length(max(abs(p)-1.,0.));}
+mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float map(vec3 p){
+ p.xy-=uOff;float sp=length(uVel);vec2 dv=sp>.001?uVel/sp:vec2(1.,0.);float kk=min(sp*.05,.3);vec2 aa=dv*dot(p.xy,dv);p.xy=aa/(1.+kk)+(p.xy-aa)*sqrt(1.+kk);
+ p.xz*=rt(uTilt.x);p.yz*=rt(uTilt.y);
+ float s=1.+uAmp*.05+uBr;p/=s;p.x*=1.-uP*.08;p.y*=1.+uP*.1;
+ float rp=length(p.xy);
+ float dA=uPa.z>.5?rp-.8:sd(uA,p.xy),dB=uPb.z>.5?rp-.8:sd(uB,p.xy);
+ float d2=mix(dA,dB,uM),h=mix(uPa.x,uPb.x,uM),r=mix(uPa.y,uPb.y,uM);
+ vec2 q=vec2(d2+r,abs(p.z)-h+r);
+ float d=min(max(q.x,q.y),0.)+length(max(q,0.))-r;
+ d+=uJig*(.05*cos(2.*atan(p.y,p.x+.0001))+.03*cos(3.*atan(p.y,p.x+.0001)+1.));
+ d+=(.016+.05*uAmp+.012*uTh)*sin(p.x*4.+uT*1.3+uTh*uT)*sin(p.y*4.3-uT*1.1)*sin(p.z*4.1+uT*.9);
+ d+=uAmp*.022*sin(length(p)*11.-uT*7.)+uLi*.012*sin(rp*14.-uT*5.);
+ return d*s*.85;
+}
+vec3 nrm(vec3 p){vec2 e=vec2(.004,-.004);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+vec3 env(vec3 d){
+ d.xz*=rt(uT*(.12+.5*uTh));
+ float g=smoothstep(.15,-.85,d.y);
+ vec3 c=uC2*.02+uC1*g*.7+uC3*pow(g,2.5)*1.25;
+ c+=smoothstep(.55,.92,dot(d,normalize(vec3(-.45,.85,.35))))*1.5;
+ c+=vec3(.9,.95,1.)*smoothstep(.9,.985,dot(d,normalize(vec3(.95,.15,.3))))*1.3;
+ c+=smoothstep(.96,.995,dot(d,normalize(vec3(-.7,-.1,.7))))*.9;
+ return c;
+}
+vec3 rf(vec3 i,vec3 n,float e){vec3 r=refract(i,n,e);return dot(r,r)<.001?reflect(i,n):r;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy*2.-uR)/uR.y;
+ vec3 ro=vec3(0.,0.,5.),rd=normalize(vec3(uv*1.32,-5.));
+ float b=dot(ro,rd),c=dot(ro,ro)-2.1,h=b*b-c,px=2.64/uR.y,md=9.;vec4 o=vec4(0.);
+ if(h>0.){
+  float t=-b-sqrt(h),te=-b+sqrt(h);bool hit=false;
+  for(int i=0;i<56;i++){float d=map(ro+rd*t);md=min(md,d);if(d<.002){hit=true;break;}t+=d;if(t>te)break;}
+  if(hit){
+   vec3 p=ro+rd*t,n=nrm(p);
+   float f=pow(1.-max(dot(n,-rd),0.),3.);
+   vec3 ri=refract(rd,n,1./1.45),q=p-n*.01;float ti=.03;
+   for(int i=0;i<18;i++){float d=-map(q+ri*ti);if(d<.004)break;ti+=max(d,.02);}
+   vec3 n2=-nrm(q+ri*ti);
+   vec3 col=vec3(env(rf(ri,n2,1.40)).r,env(rf(ri,n2,1.45)).g,env(rf(ri,n2,1.52)).b);
+   col*=mix(vec3(1.),vec3(.9,.95,1.),clamp(ti*.7,0.,1.));
+   vec3 R=reflect(rd,n);
+   col=col*(1.-f*.5)+env(R)*(.12+f*.85);
+   col+=pow(max(dot(R,normalize(vec3(-.5,.8,.6))),0.),160.)*2.+pow(max(dot(R,normalize(vec3(.8,.2,.5))),0.),90.)*.5;
+   col+=uC3*pow(1.-max(dot(n,-rd),0.),4.)*(.3+.5*uAmp);
+   col+=vec3(.85,.93,1.)*uLoad*(.2+.1*sin(uT*3.))*(1.-f*.6);
+   col=(1.-exp(-col*1.2))*uDim;
+   float a=mix(.86,1.,f);o=vec4(col*a,a);
+  }else{
+   float e=1.-smoothstep(0.,px*1.5,md),hl=exp(-md*6.)*(.03+.12*uAmp+.05*uLi),a=max(e*.85,hl);
+   o=vec4(mix(uC1,uC3,.5)*a+vec3(.24)*e,a);
+  }
+ }
+ gl_FragColor=o;
+}`);
+if(!vs||!fs){fail();return;}
+const pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.linkProgram(pg);
+if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){fail();return;}
+gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={};['uR','uT','uM','uAmp','uTh','uLi','uP','uA','uB','uPa','uPb','uC1','uC2','uC3','uTilt','uOff','uVel','uJig','uDim','uBr','uLoad'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+const W=128,mkTex=d=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,W,W,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,d);
+ [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([p,v])=>gl.texParameteri(gl.TEXTURE_2D,p,v));return t;};
+/* silueta → campo de distancias (EDT exacto) → cuerpo de vidrio inflado */
+function edt(f){const v=new Int32Array(W),z=new Float32Array(W+1),o=new Float32Array(W*W),c=new Float32Array(W),d=new Float32Array(W);
+ const run=()=>{let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=1;q<W;q++){let s;for(;;){const p=v[k];s=((c[q]+q*q)-(c[p]+p*p))/(2*q-2*p);if(s<=z[k])k--;else break;}k++;v[k]=q;z[k]=s;z[k+1]=1e20;}k=0;for(let q=0;q<W;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+c[v[k]];}};
+ for(let y=0;y<W;y++){for(let x=0;x<W;x++)c[x]=f[y*W+x];run();for(let x=0;x<W;x++)o[y*W+x]=d[x];}
+ for(let x=0;x<W;x++){for(let y=0;y<W;y++)c[y]=o[y*W+x];run();for(let y=0;y<W;y++)o[y*W+x]=d[y];}
+ return o;}
+const SPH={t:null,h:.8,r:.8,s:1},cache=new Map(),dummy=mkTex(new Uint8Array(W*W));
+function glyph(g){
+ if(cache.has(g))return cache.get(g);
+ const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true});
+ x.font='700 190px Geist,system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(g,S/2,S/2);
+ const im=x.getImageData(0,0,S,S).data;let x0=S,y0=S,x1=-1,y1=-1;
+ for(let i=0;i<S*S;i++)if(im[i*4+3]>60){const px=i%S,py=i/S|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;}
+ if(x1<0)return null;
+ const c2=document.createElement('canvas');c2.width=c2.height=W;const y2=c2.getContext('2d',{willReadFrequently:true}),bw=x1-x0+1,bh=y1-y0+1,k=W*.8/Math.max(bw,bh);
+ y2.drawImage(c,x0,y0,bw,bh,(W-bw*k)/2,(W-bh*k)/2,bw*k,bh*k);
+ const a=y2.getImageData(0,0,W,W).data,fi=new Float32Array(W*W),fo=new Float32Array(W*W),u=new Uint8Array(W*W);
+ for(let i=0;i<W*W;i++){const m=a[i*4+3]>110;fi[i]=m?1e9:0;fo[i]=m?0:1e9;}
+ const dIn=edt(fi),dOut=edt(fo);
+ for(let i=0;i<W*W;i++)u[i]=Math.max(0,Math.min(255,127.5+(Math.sqrt(dOut[i])-Math.sqrt(dIn[i]))/(W/2)*255));
+ const s={t:mkTex(u),h:.32,r:.29,s:0};if(cache.size>24){const k0=cache.keys().next().value;gl.deleteTexture(cache.get(k0).t);cache.delete(k0);}
+ cache.set(g,s);return s;}
+/* estado y animación */
+let SA=SPH,SB=SPH,m=1,mv=0,cur='',hold=0,t=0,last=performance.now(),amp=0,th=0,li=0,pr=0,q=1,ema=16,fc=0,size=0,tt=[0,0],tl=[0,0],col=[[1,1,1],[0,0,0],[1,1,1]];
+function to(g){if(g===cur)return;const s=g?glyph(g):SPH;if(!s)return;cur=g;SA=m>.5?SB:SA;SB=s;m=0;mv=0;kick(0,.45,.5);}
+A.react=o=>{if(!on||!ok)return;const g=o.error?'!':(o.shape||A.pick(o.content,A.ctx)),md=o.error?'urgente':(o.mood||A.mood(o.content));if(away){const h=peers.find(x=>x.has);if(h)sendTo('react',{to:h.id,shape:g,mood:md});return;}to(g);hold=performance.now()+6500;setMood(md);};
+const hexc=v=>{v=v.trim();if(v[0]!=='#')return null;if(v.length===4)v='#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255);};
+function theme(){const cs=getComputedStyle(R);[['--gb',0],['--ga',1],['--hz',2]].forEach(([n,i])=>{const c=hexc(cs.getPropertyValue(n));if(c)col[i]=c;});}
+function szSync(){const v=(window.visualViewport&&visualViewport.height)||innerHeight,z=v<420?'off':v<560?'sm':'';if((box.dataset.sz||'')!==z){if(z)box.dataset.sz=z;else delete box.dataset.sz;}}
+function hsync(){const bh=box.clientHeight;if(bh&&box._h!==bh){box._h=bh;box.style.setProperty('--h',bh+'px');}}
+function fit(){const d=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:1.75),h=cv.clientHeight||box.clientHeight,k=document.body.classList.contains('chatting')?1.7:1,px=Math.max(96,Math.min(720,Math.round(h*k*d*q/16)*16));if(px!==size){size=px;cv.width=cv.height=px;gl.viewport(0,0,px,px);}}
+const mq=matchMedia('(prefers-reduced-motion:reduce)');
+let ox=0,oy=0,ovx=0,ovy=0,jA=0,jP=0,jv=0,dim=1,dimT=1,br=0,gy=[0,0],lsx=null,lsy=null,vwx=0,vwy=0,mood={n:'',t:0,k:0};
+const kick=(x,y,j)=>{ovx+=x;ovy+=y;jA=Math.min(1,jA+j);},boop=()=>{pr=1;kick(0,-.8,.6);},setMood=m=>{if(MOODS.includes(m)){mood.n=m;mood.t=performance.now();mood.k=0;}};
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gy[0]=Math.max(-1,Math.min(1,e.gamma/40))*.16;gy[1]=-Math.max(-1,Math.min(1,((e.beta||0)-50)/40))*.12;},{passive:true});
+addEventListener('devicemotion',e=>{const a=e.acceleration;if(a&&a.x!=null){ovx-=a.x*.035;ovy-=a.y*.035;}},{passive:true});
+function bindTex(i,s,u){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,s.t||dummy);gl.uniform1i(u,i);}
+function loop(now){
+ requestAnimationFrame(loop);
+ if(document.hidden||!on||!ok||away||!box.offsetHeight){last=now;return;}
+ const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ ema+=(dt*1000-ema)*.05;fc++;
+ if(fc%45===0){if(ema>26&&q>.55){q-=.15;size=0;}else if(ema<13&&q<1){q=Math.min(1,q+.1);size=0;}}
+ if(fc%4===0)hsync();
+ if(fc%20===1||!size){fit();theme();}
+ if(rem.t&&now>rem.t)rem.s=rem.b=rem.l=rem.t=0;
+ const calm=mq.matches||R.dataset.anim==='off',sp=(src.s()||rem.s)?1:0,bz=(src.b()||rem.b)?1:0,ls=(src.l()||rem.l)?1:0;
+ if(bz&&cur)to('');
+ if(sp)hold=Math.max(hold,now+1500);
+ if(cur&&now>hold)to('');
+ box.classList.toggle('a1x',!!cur);
+ const K=calm?220:70,C=calm?30:11;mv+=((1-m)*K-mv*C)*dt;m+=mv*dt;
+ amp+=((sp&&!calm?.3+.35*Math.abs(Math.sin(t*5.3))*Math.abs(Math.sin(t*2.1+1))+.2*Math.abs(Math.sin(t*11.7)):0)-amp)*Math.min(1,dt*10);
+ th+=((calm?0:bz)-th)*Math.min(1,dt*4);li+=((calm?0:ls)-li)*Math.min(1,dt*6);pr*=Math.exp(-dt*6);
+ tl[0]+=((tt[0]+(calm?0:Math.sin(t*.4)*.14))-tl[0])*Math.min(1,dt*4);tl[1]+=((tt[1]+(calm?0:Math.cos(t*.33)*.09))-tl[1])*Math.min(1,dt*4);
+ stepDrag(dt);
+ {const wp=2.64/Math.max(60,cv.getBoundingClientRect().width);
+  if(lsx!==null){ovx-=(screenX-lsx)*.012;ovy+=(screenY-lsy)*.012;}lsx=screenX;lsy=screenY;
+  let tx=tt[0]*.5+gy[0],ty=-tt[1]*.5+gy[1];if(!calm){tx+=Math.sin(t*.7)*.04;ty+=Math.cos(t*.53)*.04;}
+  if(mood.n&&calm)mood.n='';
+  if(mood.n){const e=(now-mood.t)/1000;
+   if(e>(mood.n==='calmo'?6:4.2)){mood.n='';dimT=1;br=0;}
+   else if(mood.n==='alegre'){if(e<2.4&&Math.floor(e/.55)>mood.k){mood.k=Math.floor(e/.55);ovy+=1.5;jA=Math.min(1,jA+.45);}}
+   else if(mood.n==='urgente'){if(e<1.4)ox+=Math.sin(e*46)*.018*(1-e/1.4);amp=Math.max(amp,.35*(1-e/4.2));}
+   else if(mood.n==='triste'){ty-=.15;dimT=.7;}
+   else if(mood.n==='curioso'){tx+=.1;ty+=.08;}
+   else if(mood.n==='calmo'){br=Math.sin(e*2.2)*.03;}
+  }
+  const K=calm?90:34,C=calm?18:5.2;
+  ovx+=((tx-ox)*K-ovx*C)*dt;ovy+=((ty-oy)*K-ovy*C)*dt;ox+=ovx*dt;oy+=ovy*dt;
+  ox=Math.max(-.32,Math.min(.32,ox));oy=Math.max(-.32,Math.min(.32,oy));
+  jA*=Math.exp(-dt*1.8);jP+=dt*15;jv=calm?0:jA*Math.cos(jP);dim+=(dimT-dim)*Math.min(1,dt*3);
+  ld+=((cargo.length?1:0)-ld)*Math.min(1,dt*4);vwx=ovx*2.5+dp.vx*wp;vwy=ovy*2.5-dp.vy*wp;}
+ gl.uniform2f(U.uR,size,size);gl.uniform1f(U.uT,calm?0:t);gl.uniform1f(U.uM,Math.max(-.05,Math.min(1.1,m)));gl.uniform1f(U.uAmp,amp);gl.uniform1f(U.uTh,th);gl.uniform1f(U.uLi,li);gl.uniform1f(U.uP,pr);
+ gl.uniform2f(U.uTilt,tl[0],tl[1]);gl.uniform2f(U.uOff,ox,oy);gl.uniform2f(U.uVel,vwx,vwy);gl.uniform1f(U.uJig,jv);gl.uniform1f(U.uDim,dim);gl.uniform1f(U.uBr,br);gl.uniform1f(U.uLoad,ld);gl.uniform3f(U.uC1,...col[0]);gl.uniform3f(U.uC2,...col[1]);gl.uniform3f(U.uC3,...col[2]);
+ gl.uniform3f(U.uPa,SA.h,SA.r,SA.s);gl.uniform3f(U.uPb,SB.h,SB.r,SB.s);bindTex(0,SA,U.uA);bindTex(1,SB,U.uB);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+}
+addEventListener('pointermove',e=>{tt[0]=(e.clientX/innerWidth-.5)*.7;tt[1]=(e.clientY/innerHeight-.5)*.5;},{passive:true});
+
+addEventListener('resize',()=>{size=0;szSync();hsync();});
+if(window.visualViewport)visualViewport.addEventListener('resize',szSync);
+if(window.ResizeObserver)new ResizeObserver(hsync).observe(box);
+szSync();
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();});
+box.hidden=!on;
+const tb=document.getElementById('tBody');if(tb){tb.checked=on;tb.onchange=()=>{on=tb.checked;box.hidden=!on;try{localStorage.setItem(KEY,on?'1':'0');}catch{}};}
+
+/* ── viaje entre dispositivos: la bolita sale por el borde de una pantalla y entra por la otra (Supabase Realtime) ── */
+var pending=false,cargo=[],ld=0,recvAt=0,away=false,rem={s:0,b:0,l:0,t:0},ch=null,uid=null,ready=false,lastK=0,lastS=0,peers=[],claimT=0,flying=0,dr=null,nopeT=0;
+const dev=(()=>{let i='';try{i=sessionStorage.getItem('envyra_a001_dev')||'';if(!i){i=Math.random().toString(36).slice(2,10);sessionStorage.setItem('envyra_a001_dev',i);}}catch{i=Math.random().toString(36).slice(2,10);}return i;})();
+const meta={id:dev,kind:matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820?'phone':'desktop',joined:Date.now(),has:true,ep:0};
+const nm=k=>k==='phone'?'celu':'compu',say=m=>{try{src.t&&src.t(m);}catch{}};
+const SV=(b)=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>';
+const IC={phone:SV('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),desktop:SV('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')};
+const PORTAL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+'<ellipse cx="12" cy="12" rx="5.2" ry="9.2"/><ellipse cx="12" cy="12" rx="2.1" ry="5.4" opacity=".65"/><path d="M1.8 12h3.4M18.8 12h3.4" opacity=".75"/>'+'</svg>';
+function setBs(t){bs.replaceChildren();bs.insertAdjacentHTML('afterbegin',PORTAL);bs.append(document.createTextNode(' '+t));}
+function portalAt(x,y,sz){sz=Math.max(80,Math.min(220,sz));const e=document.createElement('div');e.className='a1portal';e.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px`;document.body.append(e);
+ const a=e.animate([{transform:'scale(.2) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(160deg)',opacity:1,offset:.35},{transform:'scale(1.05) rotate(300deg)',opacity:.9,offset:.7},{transform:'scale(.1) rotate(520deg)',opacity:0}],{duration:900,easing:'ease-in-out'});a.onfinish=()=>e.remove();}
+box.removeAttribute('aria-hidden');cv.setAttribute('aria-hidden','true');
+const fly=document.createElement('div');fly.className='a1fly';box.insertBefore(fly,cv);fly.append(cv);
+const grab=document.createElement('div');grab.className='a1grab';fly.append(grab);
+const ghost=document.createElement('button');ghost.type='button';ghost.className='a1ghost';ghost.hidden=true;box.append(ghost);
+const bs=document.getElementById('bodySend');
+const holder=()=>peers.find(x=>x.has)||null,other=()=>peers.slice().sort((a,b)=>b.joined-a.joined)[0]||null;
+const flyOn=()=>{const r=box.getBoundingClientRect();fly.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;right:auto;bottom:auto;z-index:30`;};
+const flyOff=()=>{fly.style.cssText='';};
+function paint(){
+ document.body.classList.toggle('lg-peers',!!other());paintPlan();
+ box.classList.toggle('away',away);const h=holder();ghost.hidden=!away||pending;
+ if(h){ghost.innerHTML=IC[h.kind]||IC.desktop;const t='Tu bolita está en tu '+nm(h.kind)+'. Tocá para traerla';ghost.title=t;ghost.setAttribute('aria-label',t);}
+ if(bs){const o=other();bs.disabled=!o||(!away&&!meta.has);setBs(!o?'Teleport: abrí A001 en otro dispositivo':away?'Teleport: traer la bolita acá':'Teleport: mandar la bolita a mi '+nm(o.kind));}
+}
+function setAway(v){away=v;if(v){cargo.splice(0);paintCargo();}paint();}
+const D0=()=>Math.hypot(innerWidth,innerHeight)*.9;
+const tf=(th,x,y,sx,sy,s)=>`translate(${x}px,${y}px) rotate(${th}rad) scale(${sx},${sy}) rotate(${-th}rad) scale(${s})`;
+function launch(ux,uy,ox,oy,cb){
+ if(!fly.style.cssText)flyOn();flying=1;{const r=cv.getBoundingClientRect();portalAt(r.left+r.width/2,r.top+r.height/2,r.width*.7);}const th=Math.atan2(uy,ux),D=D0();
+ const a=fly.animate([{transform:tf(th,ox,oy,1,1,1),opacity:1,filter:'brightness(1) blur(0px)'},{transform:tf(th,ox+ux*D*.3,oy+uy*D*.3,1.9,.6,.8),opacity:1,filter:'brightness(1.8) blur(2px)',offset:.35},{transform:tf(th,ox+ux*D,oy+uy*D,3.2,.3,.4),opacity:0,filter:'brightness(2.6) blur(8px)'}],{duration:720,easing:'cubic-bezier(.5,0,.8,.5)',fill:'forwards'});
+ a.onfinish=()=>{setAway(true);a.cancel();flyOff();flying=0;cb&&cb();};
+}
+function arrive(ux,uy){
+ setAway(false);flyOn();flying=1;{const r=box.getBoundingClientRect();setTimeout(()=>portalAt(r.left+r.width/2,r.top+r.height/2,r.height*.8),320);}const th=Math.atan2(uy,ux),D=D0(),f=(b)=>'brightness('+b+') blur('+(b>1.5?8:b>1.2?1:0)+'px)';
+ const a=fly.animate([{transform:tf(th,-ux*D,-uy*D,3.2,.3,.4),opacity:0,filter:f(2.6)},{transform:tf(th,ux*16,uy*16,1.25,.8,1),opacity:1,filter:f(1.3),offset:.62},{transform:tf(th,-ux*5,-uy*5,.95,1.05,1),opacity:1,filter:f(1),offset:.82},{transform:tf(th,0,0,1,1,1),opacity:1,filter:f(1)}],{duration:950,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+ a.onfinish=()=>{a.cancel();flyOff();flying=0;kick(0,-.5,.8);};
+}
+const sendTo=(ev,p)=>{if(ch&&ready)ch.send({type:'broadcast',event:ev,payload:Object.assign({from:dev},p)});};
+const track=()=>{if(ch&&ready)ch.track(meta);};
+function sendOrb(ux,uy,ox,oy,toId){
+ const o=toId?peers.find(x=>x.id===toId):other();if(!o||!meta.has||away||flying||pending)return false;
+ ux=ux==null?.35:ux;uy=uy==null?-.94:uy;const l=Math.hypot(ux,uy)||1;ux/=l;uy/=l;
+ const items=cargo.splice(0),ep=meta.ep+1;meta.has=false;meta.ep=ep;track();dp.on=false;paintCargo();
+ const go=list=>sendTo('send',{to:o.id,ux,uy,shape:cur,ep,cargo:list});
+ if(!items.length)go([]);
+ else{say('La bolita se lleva '+(items.length>1?items.length+' cosas':'«'+String(items[0].name||'el texto').slice(0,40)+'»')+'…');
+  Promise.allSettled(items.map(i=>i.up||Promise.resolve(i))).then(rs=>{const ok=rs.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value),bad=rs.length-ok.length;if(bad)say('No pude cargar '+bad+(bad>1?' archivos.':' archivo.'));go(ok);});}
+ launch(ux,uy,ox||0,oy||0);return true;
+}
+function pull(){const h=holder();if(h&&away)sendTo('pull',{to:h.id});}
+const rank=(a,b)=>(b.ep||0)-(a.ep||0)||a.joined-b.joined||(a.id<b.id?-1:1);
+const presAll=()=>{const l=[];if(ch)Object.values(ch.presenceState()).forEach(a=>a.forEach(m=>l.push(m)));return l;};
+function appear(){fly.animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.7,.3,1)'});kick(0,.4,.7);}
+function claim(){
+ const l=presAll();if(meta.has||l.some(m=>m.has))return;
+ l.sort((a,b)=>a.joined-b.joined||(a.id<b.id?-1:1));if(!l.length||l[0].id!==dev)return;
+ meta.ep=Math.max(0,...l.map(m=>m.ep||0))+1;meta.has=true;track();pending=false;
+ if(away){setAway(false);appear();}
+}
+function sync(){
+ const all=presAll(),had=peers.length;peers=all.filter(m=>m.id!==dev);
+ const hs=all.filter(m=>m.has).sort(rank);
+ if(meta.has&&hs.length>1&&hs[0].id!==dev&&performance.now()-recvAt>3000){meta.has=false;track();setAway(true);}
+ else if(!meta.has){clearTimeout(claimT);
+  if(hs.length){pending=false;if(!away&&!flying)setAway(true);}
+  else claimT=setTimeout(claim,pending?500:1500);}
+ paint();
+ if(!had&&peers.length){let n=0;try{n=+localStorage.getItem('envyra_a001_hint')||0;if(n<3)localStorage.setItem('envyra_a001_hint',n+1);}catch{}if(n<3)say('Teleport activo con tu '+nm(other().kind)+': arrastrá un archivo a la bolita y tirala hacia arriba para mandárselo.');}
+}
+A.link=(cl,id)=>{
+ if(id===uid)return;if(ch&&cl){try{cl.removeChannel(ch);}catch{}}
+ ch=null;ready=false;peers=[];uid=id||null;sync.n=0;sb=cl||null;pro=false;clearTimeout(claimT);pending=!!(cl&&id);if(pending){meta.has=false;setAway(true);}
+ if(cl&&id){try{cl.auth.getSession().then(r=>{const u=r&&r.data&&r.data.session&&r.data.session.user,m=u&&Object.assign({},u.user_metadata,u.app_metadata),pl=m&&m.teleport_plan;pro=pl==='pro'||pl==='team';paintPlan();});}catch{}setTimeout(sweep,4000);}
+ if(!cl||!id){meta.has=true;if(away)setAway(false);paint();return;}
+ ch=cl.channel('a001-orb:'+id,{config:{presence:{key:dev},broadcast:{self:false}}});
+ const n=v=>Number.isFinite(+v)?Math.max(-1,Math.min(1,+v)):0;
+ ch.on('presence',{event:'sync'},sync)
+  .on('broadcast',{event:'send'},({payload:p})=>{if(p.to!==dev)return;meta.has=true;meta.ep=Math.max(meta.ep,+p.ep||0);pending=false;recvAt=performance.now();track();const cg=Array.isArray(p.cargo)?p.cargo.slice(0,10):[];setTimeout(()=>{arrive(n(p.ux),n(p.uy)||-1);if(cg.length)setTimeout(()=>{cg.forEach(it=>inboxAdd(Object.assign({},it,{from:p.from})));},700);if(typeof p.shape==='string'&&p.shape.length<7&&p.shape){to(p.shape);hold=performance.now()+5000;}},380);})
+  .on('broadcast',{event:'drop'},({payload:p})=>{if(p&&p.to===dev)inboxAdd(p);})
+  .on('broadcast',{event:'pull'},({payload:p})=>{if(p.to===dev&&meta.has&&!away)sendOrb(.35,-.94,0,0,p.from);})
+  .on('broadcast',{event:'react'},({payload:p})=>{if(p.to===dev&&!away&&typeof p.shape==='string'&&p.shape.length<7){to(p.shape);hold=performance.now()+6500;setMood(p.mood);}})
+  .on('broadcast',{event:'state'},({payload:p})=>{if(p.to===dev){const k=p.k|0;rem.s=k&1;rem.b=(k>>1)&1;rem.l=(k>>2)&1;rem.t=k?performance.now()+6000:0;}})
+  .subscribe(s=>{if(s==='SUBSCRIBED'){ready=true;track();}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){if(pending){pending=false;meta.has=true;if(away){setAway(false);appear();}}}});
+ setTimeout(()=>{if(pending){pending=false;if(!peers.some(x=>x.has)){meta.has=true;meta.ep=1;track();if(away){setAway(false);appear();}}}},5500);
+};
+setInterval(()=>{if(!away||!ch||!ready)return;const k=(src.s()?1:0)|(src.b()?2:0)|(src.l()?4:0),t=Date.now();if(k!==lastK||(k&&t-lastS>3000)){lastK=k;lastS=t;const h=holder();if(h)sendTo('state',{to:h.id,k});}},300);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)track();});
+/* gesto: agarrar, arrastrar y soltar con envión */
+const dp={x:0,y:0,vx:0,vy:0,on:false};
+const stepDrag=dt=>{if(!dp.on)return;const tx=dr?dr.dx:0,ty=dr?dr.dy:0;
+ dp.vx+=((tx-dp.x)*230-dp.vx*21)*dt;dp.vy+=((ty-dp.y)*230-dp.vy*21)*dt;dp.x+=dp.vx*dt;dp.y+=dp.vy*dt;
+ fly.style.transform=`translate(${dp.x}px,${dp.y}px)`;
+ if(!dr&&Math.abs(dp.x)+Math.abs(dp.y)+(Math.abs(dp.vx)+Math.abs(dp.vy))*.02<.6){dp.on=false;dp.x=dp.y=dp.vx=dp.vy=0;flyOff();}};
+grab.addEventListener('pointerdown',e=>{if(away||flying||dr)return;e.preventDefault();try{grab.setPointerCapture(e.pointerId);}catch{}if(!dp.on)flyOn();dp.on=true;dr={x0:e.clientX,y0:e.clientY,t0:performance.now(),s:[],dx:0,dy:0};});
+grab.addEventListener('pointermove',e=>{if(!dr)return;const k=peers.length?1:.3;dr.dx=(e.clientX-dr.x0)*k;dr.dy=(e.clientY-dr.y0)*k;dr.s.push([performance.now(),e.clientX,e.clientY]);if(dr.s.length>8)dr.s.shift();});
+const end=e=>{if(!dr)return;const d=dr,n=performance.now();dr=null;const a=d.s.find(s=>n-s[0]<110)||d.s[d.s.length-1];let vx=0,vy=0;
+ if(a&&n-a[0]>8){vx=(e.clientX-a[1])/(n-a[0]);vy=(e.clientY-a[2])/(n-a[0]);}
+ const sp=Math.hypot(vx,vy),dist=Math.hypot(d.dx,d.dy);
+ if(dist<8&&n-d.t0<400){boop();return;}
+ if(e.type!=='pointercancel'&&(sp>.7||dist>150)){const f=sp>.3,l=(f?sp:dist)||1;
+  if(peers.length&&sendOrb((f?vx:d.dx)/l,(f?vy:d.dy)/l,dp.x,dp.y))return;
+  if(!peers.length&&n-nopeT>15000){nopeT=n;say(uid?'No encuentro otro dispositivo con tu Envyra ID abierto. Abrí A001 en tu celu o tu compu.':'Iniciá sesión con tu Envyra ID para mandar la bolita a otro dispositivo.');}kick(0,0,.7);}};
+grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+grab.addEventListener('click',()=>{if(A._perm)return;A._perm=1;try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(()=>{});if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{});}catch{}});
+ghost.addEventListener('click',pull);
+if(bs)bs.addEventListener('click',()=>{const sh=document.getElementById('shade');if(sh)sh.click();setTimeout(()=>{if(away)pull();else sendOrb();},280);});
+
+/* ── Teleport: archivos, links y texto entre dispositivos (Supabase Storage + Realtime) ── */
+var sb=null,pro=false;
+const LG=A.config={freeMB:5,proMB:100,freeDay:10,bucket:'teleport',keepH:24,upgrade:''};
+const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const dayKey=()=>'envyra_a001_tp_'+new Date().toISOString().slice(0,10);
+const quota=()=>{try{return +localStorage.getItem(dayKey())||0;}catch{return 0;}};
+const bump=()=>{try{localStorage.setItem(dayKey(),quota()+1);}catch{}};
+const noPeer=()=>say(uid?'No encuentro otro dispositivo con tu Envyra ID abierto. Abrí A001 en tu celu o tu compu.':'Iniciá sesión con tu Envyra ID para usar Teleport.');
+const flash=g=>{if(away||!on)return;to(g);hold=performance.now()+2200;};
+function paintPlan(){const e=document.getElementById('tpPlan');if(!e)return;e.replaceChildren(document.createTextNode(pro?'Teleport Pro · archivos hasta '+LG.proMB+' MB':'Teleport Free · hasta '+LG.freeMB+' MB y '+LG.freeDay+' envíos por día'));
+ if(!pro&&LG.upgrade){const a=document.createElement('a');a.href=LG.upgrade+(LG.upgrade.includes('?')?'&':'?')+'uid='+encodeURIComponent(uid||'');a.target='_blank';a.rel='noopener';a.textContent=' · Pasate a Pro';e.append(a);}}
+const target=()=>holder()||other();
+async function upFile(f){
+ if(!sb||!uid)throw new Error('Iniciá sesión con tu Envyra ID para usar Teleport.');
+ const max=pro?LG.proMB:LG.freeMB;
+ if(f.size>max*1048576)throw new Error('«'+f.name+'» pesa '+fmt(f.size)+'. Tu plan permite hasta '+max+' MB'+(pro||!LG.upgrade?'.':'. Pasate a Pro para enviar hasta '+LG.proMB+' MB.'));
+ if(!pro&&quota()>=LG.freeDay)throw new Error('Llegaste al límite de '+LG.freeDay+' envíos por día del plan Free.');
+ const path=uid+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]+/g,'_').slice(-60);
+ const r=await sb.storage.from(LG.bucket).upload(path,f,{contentType:f.type||'application/octet-stream'});
+ if(r.error)throw new Error('No pude subir «'+f.name+'»: '+r.error.message);
+ bump();return{k:'file',path,name:f.name.slice(0,80),size:f.size,type:(f.type||'').slice(0,60)};
+}
+async function sendFile(f){const o=target();if(!o){noPeer();return false;}
+ try{say('Teleportando «'+f.name+'»…');const it=await upFile(f);sendTo('drop',Object.assign({to:o.id},it));flash('📎');say('«'+f.name+'» ya está en tu '+nm(o.kind)+'.');return true;}catch(e){say(e.message);return false;}}
+function sendText(t){const o=target();if(!o){noPeer();return;}t=String(t||'').trim();if(!t)return;
+ sendTo('drop',{to:o.id,k:'text',text:t.slice(0,6000)});flash('💬');say('Enviado a tu '+nm(o.kind)+'.');}
+const here=()=>meta.has&&!away&&!flying&&!pending;
+function absorb(list){
+ let n=0;
+ list.forEach(x=>{if(cargo.length>=10)return;
+  if(typeof x==='string'){const t=x.trim();if(t){cargo.push({k:'text',text:t.slice(0,6000)});n++;}}
+  else{const it={name:x.name,size:x.size};it.up=upFile(x);it.up.catch(e=>{const i=cargo.indexOf(it);if(i>-1)cargo.splice(i,1);paintCargo();say(e.message);});cargo.push(it);n++;}});
+ if(!n)return;paintCargo();kick(0,.35,.9);flash(list.some(x=>typeof x!=='string')?'📎':'💬');
+ say('La bolita absorbió '+(n>1?n+' cosas':'«'+(typeof list[0]==='string'?'el texto':list[0].name).slice(0,40)+'»')+'. Tirala hacia arriba para mandarlo.');
+}
+function offer(list){if(!other()){noPeer();return;}if(here())absorb(list);else list.forEach(x=>typeof x==='string'?sendText(x):sendFile(x));}
+const badge=document.createElement('div');badge.className='a1cargo';badge.hidden=true;box.append(badge);
+function paintCargo(){badge.replaceChildren();if(!cargo.length){badge.hidden=true;return;}
+ const t=document.createElement('span'),f0=cargo[0];t.textContent=(f0.k==='text'?'💬 ':'📎 ')+(cargo.length>1?cargo.length+' cosas':String(f0.name||'texto')).slice(0,28);
+ const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Soltar lo que lleva la bolita');x.textContent='×';x.onclick=()=>{cargo.splice(0);paintCargo();kick(0,-.3,.5);};
+ badge.append(t,x);badge.hidden=false;}
+async function signed(p,inline){
+ if(!sb||!uid||typeof p.path!=='string'||!p.path.startsWith(uid+'/')||p.path.includes('..')){say('Archivo no válido.');return null;}
+ const r=await sb.storage.from(LG.bucket).createSignedUrl(p.path,300,inline?undefined:{download:String(p.name||true)});
+ if(r.error||!r.data){say('No pude abrir el archivo: '+(r.error?r.error.message:'error'));return null;}return r.data.signedUrl;}
+async function sweep(){if(!sb||!uid)return;try{const r=await sb.storage.from(LG.bucket).list(uid,{limit:100});if(r.error||!r.data)return;
+ const old=r.data.filter(f=>f.created_at&&Date.now()-new Date(f.created_at)>LG.keepH*36e5).map(f=>uid+'/'+f.name);if(old.length)await sb.storage.from(LG.bucket).remove(old);}catch{}}
+const inbox=document.createElement('div');inbox.id='a1inbox';inbox.setAttribute('role','status');inbox.setAttribute('aria-live','polite');document.body.append(inbox);
+function inboxAdd(p){
+ const txt=String(p.text||''),kind=p.k==='file'?'file':(/^https?:\/\/\S+$/.test(txt.trim())?'link':'text');
+ const card=document.createElement('div');card.className='a1card';
+ const ic=document.createElement('div');ic.className='a1ic';ic.textContent=kind==='file'?'📎':kind==='link'?'🔗':'💬';
+ const tx=document.createElement('div');tx.className='a1tx';const b=document.createElement('b'),s=document.createElement('small');
+ const from=(peers.find(x=>x.id===p.from)||{}).kind;
+ b.textContent=kind==='file'?String(p.name||'archivo'):txt.slice(0,90);s.textContent=(kind==='file'?fmt(+p.size||0)+' · ':'')+(from?'de tu '+nm(from):'Teleport');tx.append(b,s);
+ const act=document.createElement('div');act.className='a1act';
+ const btn=(t,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=fn;act.append(x);};
+ if(kind==='file'){
+  btn('Guardar',async e=>{const x=e.currentTarget;x.disabled=true;const u=await signed(p);if(u){const a=document.createElement('a');a.href=u;a.download=String(p.name||'archivo');document.body.append(a);a.click();a.remove();}x.disabled=false;});
+  if(/^image\/(png|jpe?g|webp|gif)$/.test(p.type||'')&&src.f)btn('Mirar con A001',async()=>{const u=await signed(p,true);if(!u)return;try{const bl=await(await fetch(u)).blob();await src.f([new File([bl],String(p.name||'imagen'),{type:p.type})]);say('Imagen adjunta al chat.');card.remove();}catch{say('No pude adjuntar la imagen.');}});
+ }else{
+  btn('Copiar',async()=>{try{await navigator.clipboard.writeText(txt);say('Copiado.');}catch{say('No pude copiar.');}});
+  if(kind==='link')btn('Abrir',()=>{window.open(txt.trim(),'_blank','noopener');});
+ }
+ const x=document.createElement('button');x.type='button';x.className='a1x1';x.setAttribute('aria-label','Descartar');x.textContent='×';x.onclick=()=>card.remove();
+ card.append(ic,tx,act,x);inbox.prepend(card);while(inbox.children.length>4)inbox.lastChild.remove();
+ flash(kind==='file'?'📎':'💬');
+}
+A.msgBtn=(m,body)=>{const b=document.createElement('button');b.type='button';b.className='tpbtn';b.title='Teleport: cargar esta respuesta en la bolita';b.setAttribute('aria-label','Cargar esta respuesta en la bolita');
+ b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="5.2" ry="9.2"/><ellipse cx="12" cy="12" rx="2.1" ry="5.4" opacity=".65"/><path d="M1.8 12h3.4M18.8 12h3.4" opacity=".75"/></svg>';b.onclick=()=>offer([m.content]);body.append(b);};
+const fi=document.createElement('input');fi.type='file';fi.multiple=true;fi.hidden=true;document.body.append(fi);
+fi.onchange=()=>{offer([...fi.files].slice(0,5));fi.value='';};
+const tpb=document.getElementById('tpBtn');if(tpb)tpb.addEventListener('click',()=>{if(!other()){noPeer();return;}fi.click();});
+[grab,ghost].forEach(el=>{el.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('a1over');});el.addEventListener('dragleave',()=>box.classList.remove('a1over'));
+ el.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('a1over');const d=e.dataTransfer;if(!d)return;
+  if(d.files&&d.files.length)offer([...d.files].slice(0,5));
+  else{const t=d.getData('text/uri-list')||d.getData('text/plain');const l=(t||'').split(/\r?\n/).find(x=>x&&x[0]!=='#');if(l)offer([l]);}});});
+paintPlan();
+ok=true;requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+/* ---- Living Glass real ---- */
+const orb=$('#lgOrb'),msgs=$('#lgMsgs'),A=window.A001Body;let busy=false;
+if(A)A.bind({l:()=>0,b:()=>busy,s:()=>0,t:m=>{$('#lgMood').textContent=m},f:()=>{}});
+const say=(c,t)=>{const p=document.createElement('p');p.className=c;p.textContent=t;msgs.append(p);msgs.scrollTop=1e5;return p};
+const play=(u,r)=>{if(busy)return;busy=true;say('u',u);$('#lgForma').textContent='Forma · …';$('#lgMood').textContent='Estado · pensando…';
+ setTimeout(()=>{busy=false;let f='esfera',m='en calma';if(A){A.ctx=u;f=A.pick(r,u)||'esfera';m=A.mood(r)||'en calma';A.react({content:r});}
+  $('#lgForma').textContent='Forma · '+f;$('#lgMood').textContent='Estado · '+m;
+  const p=say('a','');let i=0;const t=setInterval(()=>{p.textContent=r.slice(0,++i);if(i>=r.length)clearInterval(t)},20)},1100)};
+$('#lgChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(b.textContent,b.dataset.r)});
+$('#lgForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#lgIn').value.trim();if(v){play(v,'Dale, contame más y vemos cómo seguimos.');$('#lgIn').value=''}});
+/* ---- Funciones en acción ---- */
+const G=[[20,110,260],[200,290,60],[300,20,150],[140,230,330]].map(([a,b,c])=>`radial-gradient(62% 62% at 26% 22%,hsl(${a} 92% 80%),transparent 72%),radial-gradient(74% 74% at 80% 84%,hsl(${b} 86% 56%),transparent 72%),hsl(${c} 55% 36%)`);
+const bars=n=>'<div class="wv">'+Array.from({length:n},(_,i)=>`<i style="--n:${i}"></i>`).join('')+'</div>';
+const tgl=(id,t)=>`<label class="tg" data-t="${id}"><b></b>${t}</label>`;
+const ACT=[
+{k:'Tu perfil',t:'Te habla a tu medida',d:'La primera vez te pregunta tu nombre y tu rol. Escribilos y mirá cómo cambia la respuesta.',h:()=>`<input id="pn" placeholder="Tu nombre" maxlength="30"><input id="pr" placeholder="Tu rol (ej. docente, diseñador)" maxlength="40"><div class="bub" id="pb">Hola. ¿Cómo querés que te llame?</div>`,
+ i:()=>{const u=()=>{const n=$('#pn').value.trim(),r=$('#pr').value.trim();$('#pb').textContent=n||r?`Hola${n?', '+n:''}. ${r?'Como '+r.toLowerCase()+', te lo explico con ejemplos de tu mundo.':'¿En qué te ayudo hoy?'}`:'Hola. ¿Cómo querés que te llame?'};$('#pn').oninput=$('#pr').oninput=u}},
+{k:'Voces',t:'A001 tiene nuevas voces',d:'Elegí la que más va con vos. Cada una tiene su bolita de color.',h:()=>`<div class="vos">${G.map((g,i)=>`<button class="vo" style="--g:${g}" aria-label="Voz ${i+1}"></button>`).join('')}</div><div id="vw"></div>`,
+ i:()=>$$('.vo').forEach(b=>b.onclick=()=>{$$('.vo').forEach(x=>x.classList.toggle('on',x===b));$('#vw').innerHTML=bars(22)})},
+{k:'Modo emocional',t:'Una voz con emoción',d:'Activalo y A001 le pone sentimiento a cada frase.',h:()=>`${tgl('emo','Modo emocional')}<div class="bub" id="eb">¡Aprobaste el examen!</div><div class="chipl" id="ec"></div>`,
+ i:()=>$('[data-t=emo]').onclick=e=>{const on=e.currentTarget.classList.toggle('on');$('#eb').className='bub'+(on?' emo':'');$('#eb').innerHTML=on?[...'¡Aprobaste el examen!'].map((c,i)=>`<span style="--n:${i}">${c==' '?'&nbsp;':c}</span>`).join(''):'¡Aprobaste el examen!';$('#ec').innerHTML=on?'<span>entusiasmo</span><span>orgullo</span>':''}},
+{k:'Manos libres',t:'Decí «Oye A001»',d:'Con la pestaña abierta, lo llamás con la voz y te responde en voz alta.',h:()=>`<button class="mic" id="mc" aria-label="Probar Oye A001">🎙</button><div class="bub" id="mb">Tocá el micrófono</div>`,
+ i:()=>$('#mc').onclick=()=>{const m=$('#mc');m.classList.add('on');$('#mb').textContent='«Oye A001»…';setTimeout(()=>$('#mb').textContent='Te escucho, ¿qué necesitás?',1100)}},
+{k:'Teleport',t:'Llevá todo a donde vayas',d:'Cargá un archivo en la bolita y mandalo a tu otro dispositivo.',h:()=>`<div class="tpw"><div class="tp" id="tp"><span class="d">🖥</span><i class="ball"></i><span class="d">📱</span></div></div><button class="lgx-chips" style="all:unset"><span class="chipl"><span id="tpb" style="cursor:pointer;background:#fff;color:#000">Mandar informe.pdf</span></span></button><div class="bub" id="tpm">Listo para enviar</div>`,
+ i:()=>$('#tpb').onclick=()=>{$('#tp').classList.add('go');$('#tpm').textContent='Enviando…';setTimeout(()=>{$('#tpm').textContent='Recibido en tu celular · Guardar · Mirar con A001';$('#tp').classList.remove('go')},1300)}},
+{k:'Conexiones',t:'Conectá A001 con tu trabajo',d:'Prendé cada conexión y mirá qué puede hacer por vos.',h:()=>`<div class="chipl">${[['cloud','ENVYRA CLOUD'],['mail','Mails'],['time','Temporizador'],['hook','Webhooks'],['emp','Empresa']].map(([i,t])=>`<label class="tg" data-t="${i}"><b></b>${t}</label>`).join('')}</div><div class="chipl" id="cx"></div>`,
+ i:()=>{const M={cloud:'Nota guardada en tu memoria',mail:'Mail listo: vos confirmás',time:'⏱ Temporizador de 10:00',hook:'Automatización lista: vos confirmás',emp:'Responde con el contexto de tu empresa'};$$('#actStage .tg').forEach(l=>l.onclick=()=>{l.classList.toggle('on');$('#cx').innerHTML=$$('#actStage .tg.on').map(x=>`<span>${M[x.dataset.t]}</span>`).join('')})}},
+{k:'Modos',t:'Exterior y Deep',d:'Internet en tiempo real con fuentes, o razonamiento profundo para mate, física y código.',h:()=>`${tgl('web','Modo exterior')}${tgl('deep','Modo deep')}<div class="chipl" id="mx"></div><div class="thk" id="mt"></div>`,
+ i:()=>{const f=()=>{const w=$('[data-t=web]').classList.contains('on'),d=$('[data-t=deep]').classList.contains('on');$('#mx').innerHTML=w?'<span>Fuente 1</span><span>Fuente 2</span><span>Fuente 3</span>':'';$('#mt').innerHTML=d?'<div>1 · Planteo los datos</div><div style="animation-delay:.4s">2 · Resuelvo paso a paso</div><div style="animation-delay:.8s">3 · Verifico el resultado</div>':''};$$('[data-t=web],[data-t=deep]').forEach(l=>l.onclick=()=>{l.classList.toggle('on');f()})}}
+];
+const tabs=$('#actTabs'),st=$('#actStage');
+const open=n=>{$$('button',tabs).forEach((b,i)=>b.setAttribute('aria-selected',i===n));const a=ACT[n];st.innerHTML=`<div><span class="mono">${a.k}</span><h3>${a.t}</h3><p>${a.d}</p></div><div class="demo">${a.h()}</div>`;a.i()};
+ACT.forEach((a,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=a.k;b.onclick=()=>open(i);tabs.append(b)});open(0);
+})();
+</script>
+</body></html>
