@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Autorizar acceso · ENVYRA ID</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#ededed;font:15px/1.5 system-ui,sans-serif}
+  main{width:min(360px,90vw);border:1px solid #262626;border-radius:14px;padding:28px;background:#0a0a0a;overflow-wrap:anywhere}
+  h1{font-size:20px;margin:0 0 12px}
+  input,button{width:100%;box-sizing:border-box;padding:11px;margin-top:10px;border-radius:8px;border:1px solid #333;background:#000;color:inherit;font:inherit}
+  button{background:#ededed;color:#000;cursor:pointer}
+  button.sec{background:transparent;color:inherit}
+  small{color:#999;display:block}
+  #msg{color:#ff8080;margin-top:12px}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>ENVYRA ID</h1>
+  <form id="login" hidden>
+    <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <button>Iniciar sesión</button>
+    <button type="button" class="sec" id="google">Continuar con Google</button>
+  </form>
+  <form id="mfa" hidden>
+    <input id="code" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos" autocomplete="one-time-code" required>
+    <button>Verificar</button>
+  </form>
+  <section id="consent" hidden>
+    <p><b id="app"></b> quiere acceder a tu cuenta <b id="who"></b>.</p>
+    <p>Podrá leer y modificar tus datos de ENVYRA CLOUD y enviar mensajes en tu nombre.</p>
+    <small>Volverá a: <span id="uri"></span></small>
+    <small>Autorizá solo si vos iniciaste esta conexión.</small>
+    <button id="ok">Autorizar</button>
+    <button id="no" class="sec">Cancelar</button>
+  </section>
+  <div id="msg" role="alert"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+<script>
+const client = supabase.createClient("https://dgoemosdyuprdkxrivsc.supabase.co", "sb_publishable_WG_aQUPxLpdoduCA6o73gg_YsXuFsZL");
+const $ = (id) => document.getElementById(id);
+const authId = new URLSearchParams(location.search).get("authorization_id");
+const show = (id) => ["login", "mfa", "consent"].forEach((x) => ($(x).hidden = x !== id));
+const check = ({ data, error }) => { if (error) throw error; return data; };
+const run = async (fn) => { $("msg").textContent = ""; try { await fn(); } catch (e) { $("msg").textContent = e.message; } };
+
+async function step() {
+  if (!authId) throw new Error("Abrí esta página desde la app que querés conectar.");
+  const { session } = check(await client.auth.getSession());
+  if (!session) return show("login");
+  const level = check(await client.auth.mfa.getAuthenticatorAssuranceLevel());
+  if (level.nextLevel === "aal2" && level.currentLevel !== "aal2") return show("mfa");
+  const details = check(await client.auth.oauth.getAuthorizationDetails(authId));
+  if (!details.authorization_id) return location.assign(details.redirect_url);
+  $("app").textContent = details.client.name;
+  $("who").textContent = session.user.email;
+  $("uri").textContent = details.redirect_uri;
+  show("consent");
+}
+
+$("login").onsubmit = (e) => { e.preventDefault(); run(async () => {
+  check(await client.auth.signInWithPassword({ email: $("email").value, password: $("pass").value }));
+  await step();
+}); };
+$("google").onclick = () => run(async () => check(await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } })));
+$("mfa").onsubmit = (e) => { e.preventDefault(); run(async () => {
+  const factor = check(await client.auth.mfa.listFactors()).totp[0];
+  check(await client.auth.mfa.challengeAndVerify({ factorId: factor.id, code: $("code").value }));
+  await step();
+}); };
+const decide = (method) => run(async () => {
+  const data = check(await client.auth.oauth[method](authId, { skipBrowserRedirect: true }));
+  location.assign(data.redirect_url);
+});
+$("ok").onclick = () => decide("approveAuthorization");
+$("no").onclick = () => decide("denyAuthorization");
+run(step);
+</script>
+</body>
+</html>
